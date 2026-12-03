@@ -9,6 +9,8 @@ function TextField({
   value = '',
   onChange,
   type = 'text',
+  inputMode,
+  onKeyDown,
   error = '',
   isRequired = false,
   isOptional = false,
@@ -22,6 +24,7 @@ function TextField({
     id,
     value,
     onChange,
+    onKeyDown,
     required: isRequired,
     'aria-invalid': Boolean(error),
     'aria-describedby': error ? errorId : undefined,
@@ -46,7 +49,7 @@ function TextField({
           <textarea {...sharedProps} ref={textareaRef} rows={MULTILINE_ROWS} className={`${styles.textarea} textBody`} />
         </div>
       ) : (
-        <input {...sharedProps} type={type} className={`${styles.input} textBody`} />
+        <input {...sharedProps} type={type} inputMode={inputMode} className={`${styles.input} textBody`} />
       )}
       <FieldError id={errorId} message={error} />
     </div>

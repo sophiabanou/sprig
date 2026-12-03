@@ -3,3 +3,8 @@
   flex-direction: column;
   gap: var(--space-3);
 }
+
+/* Takes focus from links and after a delete, as the page title does, without a ring */
+.heading:focus {
+  outline: none;
+}

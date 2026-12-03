@@ -1,4 +1,5 @@
 import { toDateKey } from './dates'
+import { normalizeLink, parsePrice } from './wishes'
 
 export const HABIT_TARGET = { min: 1, max: 99 }
 
@@ -10,6 +11,11 @@ const MESSAGES = {
   habitDuplicate: 'You already have a habit with this name.',
   projectName: 'Enter a name for the project.',
   projectDuplicate: 'You already have a project with this name.',
+  wishTitle: 'Enter a name for the wish.',
+  wishLink: 'Enter a web address, like shop.com/item, or leave it empty.',
+  wishPrice: 'Enter a price like 24.99, or leave it empty.',
+  categoryName: 'Enter a name for the category.',
+  categoryDuplicate: 'You already have a category with this name.',
   habitTarget: `Enter a whole number from ${HABIT_TARGET.min} to ${HABIT_TARGET.max}.`,
 }
 
@@ -40,6 +46,22 @@ export function validateProject({ name = '' } = {}, existingNames = []) {
   const trimmedName = name.trim().toLowerCase()
   if (!trimmedName) errors.name = MESSAGES.projectName
   else if (existingNames.some((existing) => existing.toLowerCase() === trimmedName)) errors.name = MESSAGES.projectDuplicate
+  return errors
+}
+
+export function validateWish({ title = '', link = '', price = '' } = {}) {
+  const errors = {}
+  if (!title.trim()) errors.title = MESSAGES.wishTitle
+  if (link.trim() && !normalizeLink(link)) errors.link = MESSAGES.wishLink
+  if (price.trim() && parsePrice(price) === null) errors.price = MESSAGES.wishPrice
+  return errors
+}
+
+export function validateCategory({ name = '' } = {}, existingNames = []) {
+  const errors = {}
+  const trimmedName = name.trim().toLowerCase()
+  if (!trimmedName) errors.name = MESSAGES.categoryName
+  else if (existingNames.some((existing) => existing.toLowerCase() === trimmedName)) errors.name = MESSAGES.categoryDuplicate
   return errors
 }
 

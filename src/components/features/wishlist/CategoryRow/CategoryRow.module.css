@@ -1,0 +1,36 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.badge {
+  flex: none;
+  display: inline-flex;
+  padding: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--tone-bg);
+  color: var(--tone-fg);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.count {
+  color: var(--fg-muted);
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  gap: var(--space-1);
+}

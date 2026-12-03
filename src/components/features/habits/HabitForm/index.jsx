@@ -1,15 +1,15 @@
 import { memo, useCallback, useId } from 'react'
-import { HABIT_FREQUENCY, useHabitStore } from '../../../../store/useHabitStore'
+import { HABIT_FREQUENCY, HABIT_ICON_COLORS, HABIT_ICONS, useHabitStore } from '../../../../store/useHabitStore'
 import { useHabitForm } from '../../../../hooks/useHabitForm'
 import { HABIT_TARGET } from '../../../../utils/validation'
 import Button from '../../../ui/Button'
 import FieldReveal from '../../../ui/FieldReveal'
 import Icon from '../../../ui/Icon'
+import IconPicker from '../../../ui/IconPicker'
 import NumberField from '../../../ui/NumberField'
 import SegmentedControl from '../../../ui/SegmentedControl'
 import TextField from '../../../ui/TextField'
 import ColorPicker from '../../../ui/ColorPicker'
-import HabitIconPicker from '../HabitIconPicker'
 import styles from './HabitForm.module.css'
 
 const FREQUENCY_OPTIONS = [
@@ -100,7 +100,7 @@ function HabitForm({ habit = null, initialFrequency = HABIT_FREQUENCY.DAILY, hea
       <FieldReveal isVisible={hasProgress && frequency !== habit?.frequency}>
         <p className={`${styles.note} textCaption`}>Changing how often starts a fresh count.</p>
       </FieldReveal>
-      <HabitIconPicker value={icon} color={color} onChange={handleIconChange} />
+      <IconPicker icons={HABIT_ICONS} iconTones={HABIT_ICON_COLORS} value={icon} tone={color} onChange={handleIconChange} />
       <ColorPicker value={color} onChange={handleColorChange} />
       <Button type="submit" size="lg" className={styles.submit}>
         <Icon name={isEditing ? 'check' : 'plus'} />

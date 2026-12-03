@@ -1,0 +1,51 @@
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-pill);
+  color: var(--fg-secondary);
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color var(--duration-hover) var(--ease-hover);
+}
+
+.chip:hover {
+  background: var(--surface-muted);
+}
+
+/* The icon shows the tone on the surface, and takes the tone's ink once the chip is filled */
+.icon {
+  color: var(--tone-solid);
+}
+
+.chip:has(.input:checked) .icon {
+  color: inherit;
+}
+
+/* The thicker ring marks the choice by shape as well as color */
+.chip:has(.input:checked) {
+  background: var(--tone-bg);
+  color: var(--tone-fg);
+  border-color: var(--tone-fg);
+  box-shadow: inset 0 0 0 1px var(--tone-fg);
+}
+
+.chip:has(.input:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+.chip:has(.input:checked:focus-visible) {
+  box-shadow: inset 0 0 0 1px var(--tone-fg), var(--focus-ring);
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}

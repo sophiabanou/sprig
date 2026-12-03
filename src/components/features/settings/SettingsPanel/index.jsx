@@ -4,6 +4,7 @@ import PageHeader from '../../../layout/PageHeader'
 import HabitLayoutSetting from '../HabitLayoutSetting'
 import SettingsSection from '../SettingsSection'
 import ThemeSetting from '../ThemeSetting'
+import WishCategoriesSetting from '../WishCategoriesSetting'
 import styles from './SettingsPanel.module.css'
 
 function SettingsPanel() {
@@ -14,7 +15,7 @@ function SettingsPanel() {
       <PageHeader
         lead="Your"
         title="settings"
-        tone="lilac"
+        tone="neutral"
         description="Make the app look and feel the way you like."
       />
       <div ref={panelRef} className={styles.sections}>
@@ -24,6 +25,7 @@ function SettingsPanel() {
         <SettingsSection title="Habits">
           <HabitLayoutSetting />
         </SettingsSection>
+        <WishCategoriesSetting />
       </div>
     </>
   )

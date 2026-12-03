@@ -1,0 +1,27 @@
+.form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.title {
+  flex: 1;
+}
+
+/* A price only needs a few digits */
+.price {
+  max-width: var(--size-field-short);
+}
+
+/* Pinned to the bottom of the drawer */
+.submit {
+  margin-top: auto;
+}
+

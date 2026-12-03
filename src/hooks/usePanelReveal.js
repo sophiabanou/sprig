@@ -5,8 +5,8 @@ import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 
 const HEADING = '[data-reveal="list-heading"]'
 const BODY = '[data-reveal="list-body"]'
-/* Only the rows of a list, not list items nested deeper */
-const ROWS = `${BODY} > ul > li`
+/* Only the rows of a list, not list items nested deeper. Grouped lists mark their headings and rows as items. */
+const ROWS = `${BODY} > ul > li, ${BODY} [data-reveal="item"]`
 
 /*
   Reveals the panel when the page renders, just after the header and tabs, and again whenever its content changes.

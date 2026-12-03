@@ -73,6 +73,27 @@ export const ILLUSTRATIONS = {
     { kind: 'sparkle', motion: 'twinkle', d: ['M43 4.5v5', 'M40.5 7h5'] },
     { kind: 'sparkle', motion: 'twinkle', d: ['M5 40.5v5', 'M2.5 43h5'] },
   ],
+  gift: [
+    {
+      kind: 'shadow',
+      d: 'M12.5 16.5h28a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2v19a2 2 0 0 1-2 2h-24a2 2 0 0 1-2-2v-19a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z',
+    },
+    { kind: 'body', motion: 'float', d: 'M12 20h24a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V22a2 2 0 0 1 2-2z' },
+    { kind: 'detail', motion: 'float', d: 'M24 21v21' },
+    { kind: 'accent', motion: 'float', d: 'M10 14h28a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z' },
+    { kind: 'line', motion: 'float', d: 'M24 14v7' },
+    { kind: 'accent', motion: 'float', d: ['M24 14c-3-7-12-9-12-4s7 4 12 4z', 'M24 14c3-7 12-9 12-4s-7 4-12 4z'] },
+    { kind: 'sparkle', motion: 'twinkle', d: ['M43 3.5v5', 'M40.5 6h5'] },
+    { kind: 'sparkle', motion: 'twinkle', d: ['M5 37.5v5', 'M2.5 40h5'] },
+  ],
+  bag: [
+    { kind: 'shadow', d: 'M14.5 19.5h24a1 1 0 0 1 1 1.1l-1.8 22a2 2 0 0 1-2 1.9H17.3a2 2 0 0 1-2-1.9l-1.8-22a1 1 0 0 1 1-1.1z' },
+    { kind: 'line', motion: 'float', d: 'M18 17v-3a6 6 0 0 1 12 0v3' },
+    { kind: 'body', motion: 'float', d: 'M12 17h24a1 1 0 0 1 1 1.1l-1.8 22a2 2 0 0 1-2 1.9H14.8a2 2 0 0 1-2-1.9L11 18.1a1 1 0 0 1 1-1.1z' },
+    { kind: 'detail', motion: 'float draw', d: 'M18.5 29.5l3.5 3.5 7.5-7.5' },
+    { kind: 'sparkle', motion: 'twinkle', d: ['M43 4.5v5', 'M40.5 7h5'] },
+    { kind: 'sparkle', motion: 'twinkle', d: ['M5 37.5v5', 'M2.5 40h5'] },
+  ],
   logo: [
     { kind: 'shadow', d: 'M22.5 23.5h8a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8v-8a8 8 0 0 1 8-8z' },
     { kind: 'line', d: 'M24 21V10' },

@@ -8,15 +8,16 @@ import { usePrefersReducedMotion } from './usePrefersReducedMotion'
   Fades and collapses a row, then runs the callback that removes it. The last row of a list only fades,
   quickly, since the empty state takes its place. Further calls are ignored while it leaves,
   and focus stays put until the callback moves it.
+  Pass targetRef to make a larger element leave in the row's place, such as a group whose last row this is.
 */
-export function useRowExit() {
+export function useRowExit(targetRef = null) {
   const rowRef = useRef(null)
   const isExitingRef = useRef(false)
   const prefersReducedMotion = usePrefersReducedMotion()
 
   const exit = useCallback(
     (onDone) => {
-      const row = rowRef.current
+      const row = targetRef?.current ?? rowRef.current
       if (isExitingRef.current) return
       isExitingRef.current = true
       if (!row || prefersReducedMotion) {
@@ -40,7 +41,7 @@ export function useRowExit() {
           ease: ENTRANCE.ease,
         })
     },
-    [prefersReducedMotion],
+    [targetRef, prefersReducedMotion],
   )
 
   return { rowRef, exit }
