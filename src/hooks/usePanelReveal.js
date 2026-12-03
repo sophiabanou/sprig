@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ENTRANCE, ENTRANCE_DELAY } from '../utils/motion'
+import { getRouteSection } from '../utils/route'
 import { useReducedMotionRef } from './useReducedMotionRef'
 
 const HEADING = '[data-reveal="list-heading"]'
@@ -10,6 +11,7 @@ const ROWS = `${BODY} > ul > li, ${BODY} [data-reveal="item"]`
 
 /*
   Reveals the panel when the page renders, just after the header and tabs, and again whenever its content changes.
+  A link to a section scrolls past the header, so the panel then plays at once instead of waiting for it.
   A list card plays in two parts: the heading slides in from the side while its illustration pops in,
   then each row rises on its own, one after another. A list with no rows, and anything else, rises as a whole.
   With hasSharedHeading, a change of key keeps the heading still, for panels whose states share one heading.
@@ -27,7 +29,7 @@ export function usePanelReveal(key = '', { hasSharedHeading = false } = {}) {
 
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
-        delay: isMount ? ENTRANCE_DELAY.panel : 0,
+        delay: isMount && !getRouteSection() ? ENTRANCE_DELAY.panel : 0,
         defaults: { ease: ENTRANCE.ease, duration: ENTRANCE.duration, clearProps: 'transform,opacity' },
       })
 
