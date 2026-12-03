@@ -3,8 +3,14 @@
   align-items: center;
   gap: var(--space-1);
   color: var(--fg-muted);
+  transition: color var(--duration-hover) var(--ease-hover);
 }
 
 .overdue {
   color: var(--danger);
+}
+
+/* Fades in through useChangeFade when the task turns overdue or stops being overdue */
+.icon {
+  display: inline-flex;
 }
