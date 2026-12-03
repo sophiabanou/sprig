@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { CHEVRON_TURN } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 /*
   Turns a chevron a quarter turn when isOpen changes. The CSS holds the resting angle,
@@ -10,13 +10,13 @@ import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 export function useChevronTurn(isOpen = false) {
   const chevronRef = useRef(null)
   const previousRef = useRef(isOpen)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const chevron = chevronRef.current
     if (!chevron || previousRef.current === isOpen) return undefined
     previousRef.current = isOpen
-    if (prefersReducedMotion) return undefined
+    if (reducedMotionRef.current) return undefined
 
     const tween = gsap.fromTo(
       chevron,
@@ -30,7 +30,7 @@ export function useChevronTurn(isOpen = false) {
     )
 
     return () => tween.progress(1).kill()
-  }, [isOpen, prefersReducedMotion])
+  }, [isOpen])
 
   return chevronRef
 }

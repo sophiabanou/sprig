@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 /*
   Drives a native popover opened by a popovertarget button, which already handles light dismiss, Esc
@@ -12,7 +12,7 @@ export function usePopover() {
   const anchorRef = useRef(null)
   const panelRef = useRef(null)
   const [isOpen, setIsOpen] = useState(false)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   const place = useCallback(() => {
     const anchor = anchorRef.current
@@ -48,7 +48,7 @@ export function usePopover() {
       gsap.fromTo(
         panel,
         { opacity: 0, y: isAbove ? 6 : -6, scale: 0.97, transformOrigin: isAbove ? 'bottom left' : 'top left' },
-        { opacity: 1, y: 0, scale: 1, duration: prefersReducedMotion ? 0 : 0.22, ease: 'power3.out', overwrite: true },
+        { opacity: 1, y: 0, scale: 1, duration: reducedMotionRef.current ? 0 : 0.22, ease: 'power3.out', overwrite: true },
       )
     }
 
@@ -59,7 +59,7 @@ export function usePopover() {
       panel.removeEventListener('toggle', handleToggle)
       gsap.killTweensOf(panel)
     }
-  }, [place, prefersReducedMotion])
+  }, [place])
 
   useEffect(() => {
     if (!isOpen) return undefined

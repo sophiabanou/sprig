@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { TYPEWRITER } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 /*
   Types a text made of parts, an array of strings that should stay stable between renders.
@@ -13,7 +13,7 @@ import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 export function useTypewriter(parts = [], { delay = 0, speed = 1 } = {}) {
   const textRef = useRef(null)
   const shownRef = useRef(null)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const element = textRef.current
@@ -24,7 +24,7 @@ export function useTypewriter(parts = [], { delay = 0, speed = 1 } = {}) {
     }
     /* What is on screen right now, one string per part, kept up to date while typing */
     const shown = shownRef.current
-    const shouldType = shown && shown.length === parts.length && !prefersReducedMotion
+    const shouldType = shown && shown.length === parts.length && !reducedMotionRef.current
     if (!shouldType) {
       shownRef.current = [...parts]
       render()
@@ -60,7 +60,7 @@ export function useTypewriter(parts = [], { delay = 0, speed = 1 } = {}) {
     })
 
     return () => timeline.kill()
-  }, [parts, delay, speed, prefersReducedMotion])
+  }, [parts, delay, speed])
 
   return textRef
 }

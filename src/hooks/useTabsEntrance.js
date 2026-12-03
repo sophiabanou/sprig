@@ -1,15 +1,15 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ENTRANCE, ENTRANCE_DELAY } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 /* Plays once on mount, just after the page header: the bar rises in, the labels follow one by one and the pill pops into place. */
 export function useTabsEntrance() {
   const rootRef = useRef(null)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
-    if (prefersReducedMotion || !rootRef.current) return undefined
+    if (reducedMotionRef.current || !rootRef.current) return undefined
 
     const context = gsap.context(() => {
       gsap
@@ -20,7 +20,7 @@ export function useTabsEntrance() {
     }, rootRef)
 
     return () => context.revert()
-  }, [prefersReducedMotion])
+  }, [])
 
   return rootRef
 }

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ENTRANCE, ENTRANCE_DELAY } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 const HEADING = '[data-reveal="list-heading"]'
 const BODY = '[data-reveal="list-body"]'
@@ -17,13 +17,13 @@ const ROWS = `${BODY} > ul > li, ${BODY} [data-reveal="item"]`
 export function usePanelReveal(key = '', { hasSharedHeading = false } = {}) {
   const panelRef = useRef(null)
   const previousKeyRef = useRef(null)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const isMount = previousKeyRef.current === null || previousKeyRef.current === key
     previousKeyRef.current = key
     const panel = panelRef.current
-    if (prefersReducedMotion || !panel) return undefined
+    if (reducedMotionRef.current || !panel) return undefined
 
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
@@ -57,7 +57,7 @@ export function usePanelReveal(key = '', { hasSharedHeading = false } = {}) {
     }, panelRef)
 
     return () => context.revert()
-  }, [key, hasSharedHeading, prefersReducedMotion])
+  }, [key, hasSharedHeading])
 
   return panelRef
 }

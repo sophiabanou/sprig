@@ -234,7 +234,11 @@
   }
 }
 
-/* Hover transitions turn off with reduced motion */
+/* Hover transitions turn off with reduced motion, from the device or the animations setting */
+:root[data-motion="reduced"] {
+  --duration-hover: 0ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-hover: 0ms;

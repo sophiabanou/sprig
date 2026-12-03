@@ -2,6 +2,7 @@ import { memo } from 'react'
 import { usePanelReveal } from '../../../../hooks/usePanelReveal'
 import PageHeader from '../../../layout/PageHeader'
 import HabitLayoutSetting from '../HabitLayoutSetting'
+import MotionSetting from '../MotionSetting'
 import SettingsSection from '../SettingsSection'
 import ThemeSetting from '../ThemeSetting'
 import WishCategoriesSetting from '../WishCategoriesSetting'
@@ -21,6 +22,7 @@ function SettingsPanel() {
       <div ref={panelRef} className={styles.sections}>
         <SettingsSection title="Appearance">
           <ThemeSetting />
+          <MotionSetting />
         </SettingsSection>
         <SettingsSection title="Habits">
           <HabitLayoutSetting />

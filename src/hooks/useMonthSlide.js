@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ENTRANCE } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 const SLIDE_DURATION = 0.28
 
@@ -9,13 +9,13 @@ const SLIDE_DURATION = 0.28
 export function useMonthSlide(monthKey = '') {
   const elementRef = useRef(null)
   const previousMonthRef = useRef(monthKey)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const element = elementRef.current
     const previousMonth = previousMonthRef.current
     previousMonthRef.current = monthKey
-    if (!element || previousMonth === monthKey || prefersReducedMotion) return undefined
+    if (!element || previousMonth === monthKey || reducedMotionRef.current) return undefined
 
     const direction = monthKey > previousMonth ? 1 : -1
     const tween = gsap.fromTo(
@@ -24,7 +24,7 @@ export function useMonthSlide(monthKey = '') {
       { x: 0, opacity: 1, duration: SLIDE_DURATION, ease: ENTRANCE.ease, clearProps: 'transform,opacity' },
     )
     return () => tween.kill()
-  }, [monthKey, prefersReducedMotion])
+  }, [monthKey])
 
   return elementRef
 }

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 const getBoxKey = (box) => (box ? `${box.left} ${box.right} ${box.top} ${box.bottom}` : '')
 
@@ -17,7 +17,7 @@ export function useSlidingIndicator(activeId = '', { itemSelector = '', activeSe
   const timelineRef = useRef(null)
   const previousItemRef = useRef(null)
   const previousIdRef = useRef(null)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const list = listRef.current
@@ -109,7 +109,7 @@ export function useSlidingIndicator(activeId = '', { itemSelector = '', activeSe
 
     const hasChanged = previousIdRef.current !== null && previousIdRef.current !== activeId
     const isBetweenItems = Boolean(previousItemRef.current && activeItem)
-    if (hasChanged && isBetweenItems && !prefersReducedMotion) glide()
+    if (hasChanged && isBetweenItems && !reducedMotionRef.current) glide()
     else snap()
     previousIdRef.current = activeId
     previousItemRef.current = activeItem
@@ -126,7 +126,7 @@ export function useSlidingIndicator(activeId = '', { itemSelector = '', activeSe
     observer.observe(list)
     items.forEach((item) => observer.observe(item))
     return () => observer.disconnect()
-  }, [activeId, prefersReducedMotion, itemSelector, activeSelector])
+  }, [activeId, itemSelector, activeSelector])
 
   return { listRef, indicatorRef }
 }

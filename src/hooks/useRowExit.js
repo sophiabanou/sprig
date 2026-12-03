@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react'
 import gsap from 'gsap'
 import { getCollapsedState } from '../utils/collapse'
 import { ENTRANCE, SWAP_DURATION } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 /*
   Fades and collapses a row, then runs the callback that removes it. The last row of a list only fades,
@@ -13,14 +13,14 @@ import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 export function useRowExit(targetRef = null) {
   const rowRef = useRef(null)
   const isExitingRef = useRef(false)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   const exit = useCallback(
     (onDone) => {
       const row = targetRef?.current ?? rowRef.current
       if (isExitingRef.current) return
       isExitingRef.current = true
-      if (!row || prefersReducedMotion) {
+      if (!row || reducedMotionRef.current) {
         onDone?.()
         return
       }
@@ -41,7 +41,7 @@ export function useRowExit(targetRef = null) {
           ease: ENTRANCE.ease,
         })
     },
-    [targetRef, prefersReducedMotion],
+    [targetRef],
   )
 
   return { rowRef, exit }

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ENTRANCE } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 /*
   Shows and hides a piece of a form with motion. On the way in the space opens first, pulling back the
@@ -13,7 +13,7 @@ export function useFieldReveal(isVisible = true) {
   const revealRef = useRef(null)
   const hasRunRef = useRef(false)
   const [isRendered, setIsRendered] = useState(isVisible)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   if (isVisible && !isRendered) setIsRendered(true)
 
@@ -23,7 +23,7 @@ export function useFieldReveal(isVisible = true) {
     const element = revealRef.current
     if (!element) return undefined
 
-    if (prefersReducedMotion || (isFirstRun && isVisible)) {
+    if (reducedMotionRef.current || (isFirstRun && isVisible)) {
       if (!isVisible) setIsRendered(false)
       return undefined
     }
@@ -50,7 +50,7 @@ export function useFieldReveal(isVisible = true) {
     }, revealRef)
 
     return () => context.revert()
-  }, [isVisible, prefersReducedMotion])
+  }, [isVisible])
 
   return { revealRef, isRendered, isLeaving: isRendered && !isVisible }
 }

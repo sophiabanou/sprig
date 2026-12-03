@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 const FILL = '[data-ring-fill]'
 
@@ -12,7 +12,7 @@ const FILL = '[data-ring-fill]'
 export function useRingFill(count = 0) {
   const ringRef = useRef(null)
   const previousCountRef = useRef(null)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const ring = ringRef.current
@@ -24,7 +24,7 @@ export function useRingFill(count = 0) {
     previousCountRef.current = count
     const toOffset = (_, element) => Number(element.dataset.offset)
 
-    if (isFirstRun || prefersReducedMotion) {
+    if (isFirstRun || reducedMotionRef.current) {
       gsap.set(fills, { strokeDashoffset: toOffset })
       return undefined
     }
@@ -42,7 +42,7 @@ export function useRingFill(count = 0) {
       stagger: 0.08,
     })
     return () => tween.progress(1).kill()
-  }, [count, prefersReducedMotion])
+  }, [count])
 
   return ringRef
 }

@@ -6,6 +6,7 @@ import TasksPanel from './components/features/tasks/TasksPanel'
 import WorkPanel from './components/features/work/WorkPanel'
 import WishlistPanel from './components/features/wishlist/WishlistPanel'
 import SettingsPanel from './components/features/settings/SettingsPanel'
+import { useApplyMotion } from './hooks/useApplyMotion'
 import { useApplyTheme } from './hooks/useApplyTheme'
 import { ROUTES, useRoute } from './hooks/useRoute'
 import { useRouteFocus } from './hooks/useRouteFocus'
@@ -22,6 +23,7 @@ const FULL_HEIGHT_ROUTES = [ROUTES.WORK]
 
 export default function App() {
   useApplyTheme()
+  useApplyMotion()
   const route = useRoute()
   const mainRef = useRouteFocus(route)
   const Panel = PANELS[route] ?? HabitsPanel

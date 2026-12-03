@@ -1,19 +1,19 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ENTRANCE } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 /* Fades the element in whenever value changes. The first render stays still. */
 export function useChangeFade(value) {
   const elementRef = useRef(null)
   const previousValueRef = useRef(value)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const element = elementRef.current
     if (!element || previousValueRef.current === value) return undefined
     previousValueRef.current = value
-    if (prefersReducedMotion) return undefined
+    if (reducedMotionRef.current) return undefined
 
     const tween = gsap.fromTo(
       element,
@@ -21,7 +21,7 @@ export function useChangeFade(value) {
       { opacity: 1, duration: ENTRANCE.fieldDuration, ease: ENTRANCE.ease, clearProps: 'opacity' },
     )
     return () => tween.kill()
-  }, [value, prefersReducedMotion])
+  }, [value])
 
   return elementRef
 }

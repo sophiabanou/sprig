@@ -1,16 +1,16 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ENTRANCE, ENTRANCE_DELAY } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 /* Title letters rise one after another, then the subtitle and the action rise in. Runs when the header mounts or its title changes. */
 export function useHeaderReveal(text = '') {
   const headerRef = useRef(null)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const header = headerRef.current
-    if (prefersReducedMotion || !header) return undefined
+    if (reducedMotionRef.current || !header) return undefined
 
     const context = gsap.context(() => {
       const timeline = gsap
@@ -24,7 +24,7 @@ export function useHeaderReveal(text = '') {
     }, headerRef)
 
     return () => context.revert()
-  }, [text, prefersReducedMotion])
+  }, [text])
 
   return headerRef
 }
