@@ -34,6 +34,7 @@
   --tag-lemon: #ffe9cb;   --tag-lemon-fg: #814b17;
   --tag-sky: #e7ecf5;     --tag-sky-fg: #1f42a1;
   --tag-rose: #fde1e9;    --tag-rose-fg: #922f61;
+  --tag-neutral: #ebe8f0; --tag-neutral-fg: #403b4a;
 
   /* Tag solids: the tag color that stands out on surfaces */
   --tag-lilac-solid: var(--tag-lilac-fg);
@@ -42,6 +43,7 @@
   --tag-lemon-solid: var(--tag-lemon-fg);
   --tag-sky-solid: var(--tag-sky-fg);
   --tag-rose-solid: var(--tag-rose-fg);
+  --tag-neutral-solid: var(--fg);
 
   /* Tag vivids: step 30, used for color swatches. Shared by both themes */
   --tag-lilac-vivid: #9f94ff;
@@ -50,6 +52,7 @@
   --tag-lemon-vivid: #f6a400;
   --tag-sky-vivid: #84a9f1;
   --tag-rose-vivid: #f573b4;
+  --tag-neutral-vivid: #a9a4b5;
 
   /* Illustration fills: only tones that need more contrast against the ink lines */
   --tag-sky-illustration: var(--tag-sky);
@@ -115,6 +118,7 @@
   /* An option inside a pill track, so the whole track is as tall as a control */
   --size-control-inner: calc(var(--size-control) - 2 * var(--space-1) - 2px);
   --size-number-input: 4rem;
+  --size-field-short: 200px;
   --size-sidebar: 240px;
   --size-content: 960px;
   --size-sky-switch-width: 104px;
@@ -132,8 +136,8 @@
   --size-scrollbar: 10px;
   --size-watermark: 144px;
   --size-empty: 112px;
-  --size-note-list: 280px;
-  --size-note-marker: 4px;
+  --size-project-list: 280px;
+  --size-project-dot: 10px;
   --size-check-border: 1.5px;
   --rotate-watermark: -14deg;
   --watermark-opacity: 1;
@@ -181,6 +185,7 @@
   --tag-lemon: #ffcc78;   --tag-lemon-fg: #452210;
   --tag-sky: #c0d1f3;     --tag-sky-fg: #182768;
   --tag-rose: #ffb4d3;    --tag-rose-fg: #4b142d;
+  --tag-neutral: #d4d0dc; --tag-neutral-fg: #24212d;
 
   /* Tag solids: the tag color that stands out on surfaces */
   --tag-lilac-solid: var(--tag-lilac);
@@ -189,6 +194,7 @@
   --tag-lemon-solid: var(--tag-lemon);
   --tag-sky-solid: var(--tag-sky);
   --tag-rose-solid: var(--tag-rose);
+  --tag-neutral-solid: var(--tag-neutral);
 
   --tag-sky-illustration: #94aee2;
   --tag-lilac-illustration: #7b6fe0;
@@ -228,7 +234,11 @@
   }
 }
 
-/* Hover transitions turn off with reduced motion */
+/* Hover transitions turn off with reduced motion, from the device or the animations setting */
+:root[data-motion="reduced"] {
+  --duration-hover: 0ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-hover: 0ms;

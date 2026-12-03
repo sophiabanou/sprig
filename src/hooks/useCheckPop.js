@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ENTRANCE } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 const FILL = '[data-check-fill]'
 const MARK = '[data-check-mark] path'
@@ -14,13 +14,13 @@ const MARK = '[data-check-mark] path'
 export function useCheckPop(isChecked = false) {
   const boxRef = useRef(null)
   const previousRef = useRef(isChecked)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const box = boxRef.current
     if (!box || previousRef.current === isChecked) return undefined
     previousRef.current = isChecked
-    if (prefersReducedMotion) return undefined
+    if (reducedMotionRef.current) return undefined
 
     const fill = box.querySelector(FILL)
     const mark = box.querySelector(MARK)
@@ -50,7 +50,7 @@ export function useCheckPop(isChecked = false) {
     }
 
     return () => timeline.progress(1).kill()
-  }, [isChecked, prefersReducedMotion])
+  }, [isChecked])
 
   return boxRef
 }

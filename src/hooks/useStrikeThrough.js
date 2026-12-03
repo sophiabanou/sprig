@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 const STRIKE = '--strike'
 
@@ -13,14 +13,14 @@ const STRIKE = '--strike'
 export function useStrikeThrough(isDone = false) {
   const textRef = useRef(null)
   const previousRef = useRef(isDone)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const element = textRef.current
     if (!element || previousRef.current === isDone) return undefined
     previousRef.current = isDone
 
-    if (prefersReducedMotion) {
+    if (reducedMotionRef.current) {
       element.style.removeProperty(STRIKE)
       return undefined
     }
@@ -38,7 +38,7 @@ export function useStrikeThrough(isDone = false) {
       },
     )
     return () => tween.kill()
-  }, [isDone, prefersReducedMotion])
+  }, [isDone])
 
   return textRef
 }

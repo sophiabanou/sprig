@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ENTRANCE } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 /*
   Fades an element in when it mounts and keeps it mounted while it fades out, then unmounts it.
@@ -13,7 +13,7 @@ export function useFadePresence(isVisible = true, { rise = 0 } = {}) {
   const elementRef = useRef(null)
   const hasRunRef = useRef(false)
   const [isRendered, setIsRendered] = useState(isVisible)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   if (isVisible && !isRendered) setIsRendered(true)
 
@@ -23,7 +23,7 @@ export function useFadePresence(isVisible = true, { rise = 0 } = {}) {
     const element = elementRef.current
     if (!element) return undefined
 
-    if (prefersReducedMotion || (isFirstRun && isVisible)) {
+    if (reducedMotionRef.current || (isFirstRun && isVisible)) {
       if (!isVisible) setIsRendered(false)
       return undefined
     }
@@ -49,7 +49,7 @@ export function useFadePresence(isVisible = true, { rise = 0 } = {}) {
         })
 
     return () => tween.kill()
-  }, [isVisible, rise, prefersReducedMotion])
+  }, [isVisible, rise])
 
   return { elementRef, isRendered, isLeaving: isRendered && !isVisible }
 }

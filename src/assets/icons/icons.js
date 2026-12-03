@@ -39,6 +39,11 @@ export const ICONS = {
     { kind: 'solid', d: 'M6 5h12a2 2 0 0 1 2 2v3H4V7a2 2 0 0 1 2-2z' },
     { kind: 'line', d: ['M8 3v3', 'M16 3v3', 'M8.5 14h.01', 'M12 14h.01', 'M15.5 14h.01', 'M8.5 17h.01', 'M12 17h.01'] },
   ],
+  archive: [
+    { kind: 'fill', d: 'M5 9h14v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z' },
+    { kind: 'solid', d: 'M5 4h14a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z' },
+    { kind: 'line', d: 'M10 13h4' },
+  ],
   alert: [
     { kind: 'fill', d: 'M12 3.5l9 16H3z' },
     { kind: 'line', d: ['M12 10v4', 'M12 16.8h.01'] },
@@ -144,4 +149,62 @@ export const ICONS = {
     { kind: 'line', d: ['M9.5 12h.01', 'M14.5 12h.01'] },
   ],
   star: [{ kind: 'fill', d: 'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z' }],
+
+  /* Wishlist */
+  link: [
+    {
+      kind: 'line',
+      d: ['M14 4h6v6', 'M20 4l-9 9', 'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'],
+    },
+  ],
+  gift: [
+    { kind: 'fill', d: ['M5 11h14v9H5z', 'M4 8h16v3H4z'] },
+    { kind: 'line', d: ['M12 8v12', 'M12 8c-1-3-5-4-5-1.5S10.5 8 12 8z', 'M12 8c1-3 5-4 5-1.5S13.5 8 12 8z'] },
+  ],
+  shirt: [{ kind: 'fill', d: 'M9 4L4 7l2 4 2-1v10h8V10l2 1 2-4-5-3c-.5 1.5-1.5 2-3 2s-2.5-.5-3-2z' }],
+  laptop: [
+    { kind: 'fill', d: 'M6 5h12a1 1 0 0 1 1 1v9H5V6a1 1 0 0 1 1-1z' },
+    { kind: 'line', d: 'M3 15h18l-1.5 3.5h-15z' },
+  ],
+  lamp: [
+    { kind: 'fill', d: 'M8 4h8l3 7H5z' },
+    { kind: 'line', d: ['M12 11v8', 'M8 20h8'] },
+  ],
+  sparkle: [
+    { kind: 'fill', d: 'M11 4c.9 4.6 2.4 6.1 7 7-4.6.9-6.1 2.4-7 7-.9-4.6-2.4-6.1-7-7 4.6-.9 6.1-2.4 7-7z' },
+    { kind: 'solid', d: 'M18.5 15.5c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z' },
+  ],
+}
+
+/* Names read out for icons that people pick, in the habit and category icon pickers */
+export const ICON_LABELS = {
+  leaf: 'Leaf',
+  sprout: 'Sprout',
+  toothbrush: 'Toothbrush',
+  droplet: 'Water drop',
+  coffee: 'Coffee',
+  apple: 'Apple',
+  pill: 'Pill',
+  bed: 'Bed',
+  moon: 'Moon',
+  sun: 'Sun',
+  dumbbell: 'Dumbbell',
+  bike: 'Bike',
+  heart: 'Heart',
+  book: 'Book',
+  pencil: 'Pencil',
+  chat: 'Chat',
+  film: 'Film',
+  music: 'Music',
+  camera: 'Camera',
+  gamepad: 'Game controller',
+  phone: 'Phone',
+  broom: 'Broom',
+  cat: 'Cat',
+  star: 'Star',
+  gift: 'Gift',
+  shirt: 'Shirt',
+  laptop: 'Laptop',
+  lamp: 'Lamp',
+  sparkle: 'Sparkle',
 }

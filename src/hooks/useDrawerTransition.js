@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { getDrawerOffscreen } from '../utils/drawer'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 const ONSCREEN = { x: 0, y: 0, xPercent: 0, yPercent: 0 }
 
@@ -15,7 +15,7 @@ export function useDrawerTransition(isOpen = false) {
   const scrimRef = useRef(null)
   const panelRef = useRef(null)
   const timelineRef = useRef(null)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current
@@ -32,7 +32,7 @@ export function useDrawerTransition(isOpen = false) {
       dialog.showModal()
       panel.querySelector('[data-autofocus]')?.focus({ preventScroll: true })
 
-      if (prefersReducedMotion) {
+      if (reducedMotionRef.current) {
         gsap.set(scrim, { opacity: 1 })
         gsap.set(panel, ONSCREEN)
         return
@@ -46,12 +46,12 @@ export function useDrawerTransition(isOpen = false) {
     }
 
     if (!dialog.open) return
-    const duration = prefersReducedMotion ? 0 : 0.3
+    const duration = reducedMotionRef.current ? 0 : 0.3
     timelineRef.current = gsap
       .timeline({ onComplete: () => dialog.close() })
       .to(scrim, { opacity: 0, duration, ease: 'power2.in' }, 0)
       .to(panel, { ...offscreen, duration, ease: 'power3.in' }, 0)
-  }, [isOpen, prefersReducedMotion])
+  }, [isOpen])
 
   useLayoutEffect(() => () => timelineRef.current?.kill(), [])
 

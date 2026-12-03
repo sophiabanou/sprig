@@ -44,3 +44,10 @@
   --tone-solid: var(--tag-rose-solid);
   --tone-vivid: var(--tag-rose-vivid);
 }
+
+.toneNeutral {
+  --tone-bg: var(--tag-neutral);
+  --tone-fg: var(--tag-neutral-fg);
+  --tone-solid: var(--tag-neutral-solid);
+  --tone-vivid: var(--tag-neutral-vivid);
+}

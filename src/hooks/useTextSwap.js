@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ENTRANCE } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 /*
   Swaps two stacked texts. Turning on, the off text rises out while the on text rises in from below.
@@ -11,7 +11,7 @@ export function useTextSwap(isOn = false) {
   const offRef = useRef(null)
   const onRef = useRef(null)
   const hasRunRef = useRef(false)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const isFirstRun = !hasRunRef.current
@@ -20,7 +20,7 @@ export function useTextSwap(isOn = false) {
     const outgoing = isOn ? offRef.current : onRef.current
     if (!incoming || !outgoing) return undefined
 
-    if (isFirstRun || prefersReducedMotion) {
+    if (isFirstRun || reducedMotionRef.current) {
       gsap.set(outgoing, { y: 0, autoAlpha: 0 })
       gsap.set(incoming, { y: 0, autoAlpha: 1 })
       return undefined
@@ -33,7 +33,7 @@ export function useTextSwap(isOn = false) {
       .fromTo(incoming, { y: distance, autoAlpha: 0 }, { y: 0, autoAlpha: 1 }, ENTRANCE.fieldDuration / 3)
 
     return () => timeline.progress(1).kill()
-  }, [isOn, prefersReducedMotion])
+  }, [isOn])
 
   return { offRef, onRef }
 }

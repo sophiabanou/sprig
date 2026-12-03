@@ -28,3 +28,19 @@ export const TYPEWRITER = {
   type: 0.055,
   erase: 0.025,
 }
+
+/* Swapping one view for another: the old one slips out quickly, then the new one settles in */
+export const VIEW_SWAP = {
+  exit: 0.14,
+  enter: 0.32,
+  exitEase: 'power2.in',
+  rise: 8,
+  slide: 24,
+}
+
+/* A disclosure chevron turning a quarter turn as its section opens or closes */
+export const CHEVRON_TURN = {
+  angle: 90,
+  duration: 0.3,
+  ease: 'back.out(1.6)',
+}

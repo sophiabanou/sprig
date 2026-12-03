@@ -1,15 +1,17 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ENTRANCE, ENTRANCE_DELAY } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { getRouteSection } from '../utils/route'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 const HEADING = '[data-reveal="list-heading"]'
 const BODY = '[data-reveal="list-body"]'
-/* Only the rows of a list, not list items nested deeper, such as the lines of a note */
-const ROWS = `${BODY} > ul > li`
+/* Only the rows of a list, not list items nested deeper. Grouped lists mark their headings and rows as items. */
+const ROWS = `${BODY} > ul > li, ${BODY} [data-reveal="item"]`
 
 /*
   Reveals the panel when the page renders, just after the header and tabs, and again whenever its content changes.
+  A link to a section scrolls past the header, so the panel then plays at once instead of waiting for it.
   A list card plays in two parts: the heading slides in from the side while its illustration pops in,
   then each row rises on its own, one after another. A list with no rows, and anything else, rises as a whole.
   With hasSharedHeading, a change of key keeps the heading still, for panels whose states share one heading.
@@ -17,17 +19,17 @@ const ROWS = `${BODY} > ul > li`
 export function usePanelReveal(key = '', { hasSharedHeading = false } = {}) {
   const panelRef = useRef(null)
   const previousKeyRef = useRef(null)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const isMount = previousKeyRef.current === null || previousKeyRef.current === key
     previousKeyRef.current = key
     const panel = panelRef.current
-    if (prefersReducedMotion || !panel) return undefined
+    if (reducedMotionRef.current || !panel) return undefined
 
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
-        delay: isMount ? ENTRANCE_DELAY.panel : 0,
+        delay: isMount && !getRouteSection() ? ENTRANCE_DELAY.panel : 0,
         defaults: { ease: ENTRANCE.ease, duration: ENTRANCE.duration, clearProps: 'transform,opacity' },
       })
 
@@ -57,7 +59,7 @@ export function usePanelReveal(key = '', { hasSharedHeading = false } = {}) {
     }, panelRef)
 
     return () => context.revert()
-  }, [key, hasSharedHeading, prefersReducedMotion])
+  }, [key, hasSharedHeading])
 
   return panelRef
 }

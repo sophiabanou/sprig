@@ -5,6 +5,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
+  text-decoration: none;
   cursor: pointer;
 }
 

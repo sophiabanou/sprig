@@ -1,17 +1,17 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 /* Bursts the pieces out from the center when isActive turns true, then lets them fall and fade. Never plays on mount, so a list that is already done stays calm. */
 export function useConfettiBurst(isActive = false) {
   const confettiRef = useRef(null)
   const previousActiveRef = useRef(isActive)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
 
   useLayoutEffect(() => {
     const hasTurnedOn = isActive && !previousActiveRef.current
     previousActiveRef.current = isActive
-    if (!hasTurnedOn || prefersReducedMotion || !confettiRef.current) return undefined
+    if (!hasTurnedOn || reducedMotionRef.current || !confettiRef.current) return undefined
 
     const context = gsap.context(() => {
       gsap.utils.toArray('[data-confetti]').forEach((piece) => {
@@ -33,7 +33,7 @@ export function useConfettiBurst(isActive = false) {
     }, confettiRef)
 
     return () => context.revert()
-  }, [isActive, prefersReducedMotion])
+  }, [isActive])
 
   return confettiRef
 }

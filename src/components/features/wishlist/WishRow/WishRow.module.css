@@ -1,0 +1,70 @@
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  height: var(--size-control);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The first line lines up with the action buttons */
+.titleLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control);
+}
+
+.title {
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* The price tag takes its category's tone */
+.price {
+  padding: var(--space-half) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--tone-bg);
+  color: var(--tone-fg);
+  white-space: nowrap;
+}
+
+.note {
+  margin-top: var(--space-1);
+  white-space: pre-line;
+  color: var(--fg-muted);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  gap: var(--space-1);
+}
+
+/* Below 400 the actions drop under the text, lined up with the title */
+@media (max-width: 400px) {
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .text {
+    flex-basis: calc(100% - var(--size-checkbox) - var(--space-3));
+  }
+
+  .actions {
+    margin-left: calc(var(--size-checkbox) + var(--space-3));
+  }
+}

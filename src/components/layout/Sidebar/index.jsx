@@ -10,10 +10,11 @@ import styles from './Sidebar.module.css'
 const NAV_ITEMS = [
   { route: ROUTES.HABITS, label: 'Habits', tone: 'peach' },
   { route: ROUTES.TASKS, label: 'Tasks', tone: 'sky' },
-  { route: ROUTES.NOTES, label: 'Notes', tone: 'lemon' },
+  { route: ROUTES.WORK, label: 'Work', tone: 'mint' },
+  { route: ROUTES.WISHLIST, label: 'Wishlist', tone: 'lilac' },
 ]
 
-const SECONDARY_ITEMS = [{ route: ROUTES.SETTINGS, label: 'Settings', tone: 'lilac', icon: 'sliders' }]
+const SECONDARY_ITEMS = [{ route: ROUTES.SETTINGS, label: 'Settings', tone: 'neutral', icon: 'sliders' }]
 
 const INDICATOR_OPTIONS = {
   itemSelector: '[data-indicator-list] a',

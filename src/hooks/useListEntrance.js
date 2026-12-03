@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { COLLAPSE_PROPS, getCollapsedState } from '../utils/collapse'
 import { ENTRANCE } from '../utils/motion'
-import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { useReducedMotionRef } from './useReducedMotionRef'
 
 /*
   Opens space for the rows whose keys were not in the list before, then fades them in moving to the right. The first render and a change of list
@@ -11,7 +11,7 @@ import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 export function useListEntrance(keys = [], listKey = '') {
   const listRef = useRef(null)
   const previousRef = useRef(null)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useReducedMotionRef()
   const signature = keys.join('|')
 
   useLayoutEffect(() => {
@@ -19,7 +19,7 @@ export function useListEntrance(keys = [], listKey = '') {
     const currentKeys = signature ? signature.split('|') : []
     previousRef.current = { listKey, keys: new Set(currentKeys) }
     const list = listRef.current
-    if (!previous || previous.listKey !== listKey || prefersReducedMotion || !list) return undefined
+    if (!previous || previous.listKey !== listKey || reducedMotionRef.current || !list) return undefined
 
     const added = currentKeys
       .map((key, index) => (previous.keys.has(key) ? null : list.children[index]))
@@ -39,7 +39,7 @@ export function useListEntrance(keys = [], listKey = '') {
         ),
     )
     return () => timelines.forEach((timeline) => timeline.progress(1).kill())
-  }, [signature, listKey, prefersReducedMotion])
+  }, [signature, listKey])
 
   return listRef
 }
