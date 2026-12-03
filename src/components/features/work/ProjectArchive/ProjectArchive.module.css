@@ -31,8 +31,17 @@
   box-shadow: var(--focus-ring);
 }
 
-.label {
+.count {
   flex: 1;
+}
+
+/* Points right when folded and down when open; useChevronTurn animates between the two */
+.chevron {
+  display: inline-flex;
+}
+
+.toggle[aria-expanded="true"] .chevron {
+  transform: rotate(90deg);
 }
 
 .list {

@@ -1,10 +1,9 @@
-import { memo, useId, useMemo, useRef } from 'react'
+import { memo, useMemo, useRef } from 'react'
 import { useCompleteAnnouncement } from '../../../../hooks/useCompleteAnnouncement'
 import { DUE_CHOICE } from '../../../../hooks/useTaskForm'
 import { useTaskDelete } from '../../../../hooks/useTaskDelete'
 import { useTaskDrawer } from '../../../../hooks/useTaskDrawer'
 import { useTaskGroups } from '../../../../hooks/useTaskGroups'
-import { countLeft } from '../../../../utils/tasks'
 import Drawer from '../../../ui/Drawer'
 import IconButton from '../../../ui/IconButton'
 import TaskForm from '../../tasks/TaskForm'
@@ -16,7 +15,6 @@ import styles from './ProjectDetail.module.css'
 function ProjectDetail({ project = {}, rootRef = null, onBack, onEdit, onArchive, onRestore } = {}) {
   const { id = null, name = '' } = project
   const headingRef = useRef(null)
-  const tasksHeadingId = useId()
 
   const { dated, general } = useTaskGroups(id)
   const tasks = useMemo(() => [...dated, ...general], [dated, general])
@@ -43,15 +41,7 @@ function ProjectDetail({ project = {}, rootRef = null, onBack, onEdit, onArchive
         onArchive={onArchive}
         onRestore={onRestore}
       />
-      <section className={styles.tasks} aria-labelledby={tasksHeadingId}>
-        <div className={styles.bar}>
-          <h4 id={tasksHeadingId} className={`${styles.heading} textButton`}>
-            Tasks
-          </h4>
-          {tasks.length > 0 && <span className={`${styles.count} textCaption`}>{countLeft(tasks)}</span>}
-        </div>
-        <ProjectTaskList tasks={tasks} projectId={id} onEdit={handleEdit} onDelete={handleDelete} />
-      </section>
+      <ProjectTaskList tasks={tasks} projectId={id} onEdit={handleEdit} onDelete={handleDelete} />
       <Drawer label={editingTask ? 'Edit task' : 'New task'} isOpen={isOpen} onClose={handleClose} onClosed={handleClosed}>
         <TaskForm
           key={formKey}

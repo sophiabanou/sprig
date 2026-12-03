@@ -37,3 +37,10 @@ export const VIEW_SWAP = {
   rise: 8,
   slide: 24,
 }
+
+/* A disclosure chevron turning a quarter turn as its section opens or closes */
+export const CHEVRON_TURN = {
+  angle: 90,
+  duration: 0.3,
+  ease: 'back.out(1.6)',
+}
