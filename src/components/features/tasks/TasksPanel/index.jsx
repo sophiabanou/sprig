@@ -21,7 +21,7 @@ const TASK_TAB = {
 
 const TASK_TABS = [
   { id: TASK_TAB.DATED, label: 'With a date', tone: 'sky' },
-  { id: TASK_TAB.GENERAL, label: 'Anytime', tone: 'mint' },
+  { id: TASK_TAB.GENERAL, label: 'Anytime', tone: 'sky' },
 ]
 
 function TasksPanel() {
@@ -64,7 +64,7 @@ function TasksPanel() {
         <ListCard
           title={isDated ? 'With a date' : 'Anytime'}
           illustration={isDated ? 'clock' : 'checklist'}
-          tone={isDated ? 'sky' : 'mint'}
+          tone="sky"
           meta={tasks.length > 0 ? countLeft(tasks) : ''}
           isComplete={tasks.length > 0 && tasks.every((task) => task.isDone)}
           emptyTitle={isDated ? 'No deadlines looming.' : 'Nothing on your plate.'}

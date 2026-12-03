@@ -14,7 +14,7 @@ import HabitGroup from '../HabitGroup'
 
 const HABIT_TABS = [
   { id: HABIT_FREQUENCY.DAILY, label: 'Daily', tone: 'peach' },
-  { id: HABIT_FREQUENCY.WEEKLY, label: 'Weekly', tone: 'lilac' },
+  { id: HABIT_FREQUENCY.WEEKLY, label: 'Weekly', tone: 'peach' },
 ]
 
 function HabitsPanel() {
@@ -95,7 +95,7 @@ function HabitsPanel() {
           <HabitGroup
             title="This week"
             illustration="week"
-            tone="lilac"
+            tone="peach"
             emptyTitle="A quiet week."
             emptyText="Add a weekly habit to give it some rhythm."
             habits={weekly}

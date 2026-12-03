@@ -7,7 +7,7 @@ export const useProjectStore = create(
     (set) => ({
       projects: [],
 
-      addProject: ({ name = '', tone = 'rose' } = {}) => {
+      addProject: ({ name = '', tone = 'mint' } = {}) => {
         const trimmedName = name.trim()
         if (!trimmedName) return null
 

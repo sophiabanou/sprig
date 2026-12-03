@@ -4,7 +4,7 @@ import VisuallyHidden from '../../../ui/VisuallyHidden'
 import styles from './ProjectListItem.module.css'
 
 function ProjectListItem({ project = {}, isSelected = false, onSelect } = {}) {
-  const { id = '', name = '', tone = 'rose', openCount = 0 } = project
+  const { id = '', name = '', tone = 'mint', openCount = 0 } = project
 
   const handleClick = useCallback(() => onSelect?.(project), [project, onSelect])
 

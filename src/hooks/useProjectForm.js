@@ -6,7 +6,7 @@ import { useFormValidation } from './useFormValidation'
 /* Starts empty for a new project, or from the given project when editing one. A project being edited may keep its own name. */
 export function useProjectForm({ onSubmit, project = null } = {}) {
   const [name, setName] = useState(project?.name ?? '')
-  const [tone, setTone] = useState(project?.tone ?? 'rose')
+  const [tone, setTone] = useState(project?.tone ?? 'mint')
 
   const projects = useProjectStore((state) => state.projects)
   const editingId = project?.id

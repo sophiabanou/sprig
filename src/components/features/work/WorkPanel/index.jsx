@@ -78,7 +78,7 @@ function WorkPanel() {
       <PageHeader
         lead="Your"
         title="work"
-        tone="rose"
+        tone="mint"
         description="Projects, with their own tasks and notes."
         headingRef={headingRef}
         action={newProjectButton}
@@ -88,13 +88,13 @@ function WorkPanel() {
           <ListCard
             title="Projects"
             illustration="folder"
-            tone="rose"
+            tone="mint"
             emptyTitle="No projects yet."
             emptyText="Start a project to keep its tasks and notes together."
             isEmpty
           />
         ) : (
-          <section className={`${styles.section} ${getToneClass('rose')}`} aria-labelledby={listHeadingId}>
+          <section className={`${styles.section} ${getToneClass('mint')}`} aria-labelledby={listHeadingId}>
             <ListHeader
               id={listHeadingId}
               title="Projects"
