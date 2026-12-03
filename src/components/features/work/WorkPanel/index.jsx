@@ -4,7 +4,7 @@ import { useProjectActions } from '../../../../hooks/useProjectActions'
 import { useProjects } from '../../../../hooks/useProjects'
 import { useProjectSelection } from '../../../../hooks/useProjectSelection'
 import { useViewSwap } from '../../../../hooks/useViewSwap'
-import { countProjects, PROJECT_TAB } from '../../../../utils/projects'
+import { countProjects } from '../../../../utils/projects'
 import { getToneClass } from '../../../../utils/tones'
 import PageHeader from '../../../layout/PageHeader'
 import Button from '../../../ui/Button'
@@ -24,7 +24,6 @@ const PANEL_REVEAL = { hasSharedHeading: true }
 function WorkPanel() {
   const { activeProjects, archivedProjects, allProjects } = useProjects()
   const [query, setQuery] = useState('')
-  const [activeTab, setActiveTab] = useState(PROJECT_TAB.TASKS)
   const listHeadingId = useId()
   const headingRef = useRef(null)
   const { selectedProject, currentId, isCompact, workspaceRef, shownView, handleSelect, handleBack, selectProject } =
@@ -79,7 +78,7 @@ function WorkPanel() {
         lead="Your"
         title="work"
         tone="mint"
-        description="Projects, with their own tasks and notes."
+        description="Projects, each with its own tasks."
         headingRef={headingRef}
         action={newProjectButton}
       />
@@ -90,7 +89,7 @@ function WorkPanel() {
             illustration="folder"
             tone="mint"
             emptyTitle="No projects yet."
-            emptyText="Start a project to keep its tasks and notes together."
+            emptyText="Start a project to keep its tasks together."
             isEmpty
           />
         ) : (
@@ -114,9 +113,7 @@ function WorkPanel() {
               <ProjectDetail
                 key={shownProject.id}
                 project={shownProject}
-                activeTab={activeTab}
                 rootRef={detailRef}
-                onTabChange={setActiveTab}
                 onBack={handleBack}
                 onEdit={handleEdit}
                 onArchive={handleArchive}

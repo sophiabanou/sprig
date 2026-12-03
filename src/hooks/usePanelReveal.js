@@ -5,7 +5,7 @@ import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 
 const HEADING = '[data-reveal="list-heading"]'
 const BODY = '[data-reveal="list-body"]'
-/* Only the rows of a list, not list items nested deeper, such as the lines of a note */
+/* Only the rows of a list, not list items nested deeper */
 const ROWS = `${BODY} > ul > li`
 
 /*

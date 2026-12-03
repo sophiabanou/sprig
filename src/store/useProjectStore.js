@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-/* Projects group work tasks and notes, which point back here through their projectId */
+/* Projects group work tasks, which point back here through their projectId */
 export const useProjectStore = create(
   persist(
     (set) => ({
