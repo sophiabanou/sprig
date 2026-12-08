@@ -4,7 +4,18 @@ import FieldError from '../FieldError'
 import IconButton from '../IconButton'
 import styles from './NumberField.module.css'
 
-function NumberField({ label = '', value = '', onChange, min = 0, max = 99, hint = '', error = '', isRequired = false } = {}) {
+function NumberField({
+  label = '',
+  value = '',
+  onChange,
+  min = 0,
+  max = 99,
+  step = 1,
+  hint = '',
+  error = '',
+  isRequired = false,
+  isOptional = false,
+} = {}) {
   const id = useId()
   const hintId = `${id}hint`
   const errorId = `${id}error`
@@ -13,6 +24,7 @@ function NumberField({ label = '', value = '', onChange, min = 0, max = 99, hint
     value,
     min,
     max,
+    step,
     onChange,
   })
 
@@ -20,6 +32,7 @@ function NumberField({ label = '', value = '', onChange, min = 0, max = 99, hint
     <div className={styles.field}>
       <label htmlFor={id} className={`${styles.label} textLabel`}>
         {label}
+        {isOptional && <span className={`${styles.optional} textCaption`}>Optional</span>}
       </label>
       <div className={styles.control}>
         <div className={styles.stepper}>
@@ -27,11 +40,12 @@ function NumberField({ label = '', value = '', onChange, min = 0, max = 99, hint
           <input
             id={id}
             type="number"
-            inputMode="numeric"
+            inputMode={Number.isInteger(step) ? 'numeric' : 'decimal'}
             value={value}
             onChange={handleInputChange}
             min={min}
             max={max}
+            step={step}
             required={isRequired}
             aria-invalid={Boolean(error)}
             aria-describedby={describedBy || undefined}

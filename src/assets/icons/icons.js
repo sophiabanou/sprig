@@ -44,6 +44,10 @@ export const ICONS = {
     { kind: 'solid', d: 'M5 4h14a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z' },
     { kind: 'line', d: 'M10 13h4' },
   ],
+  clock: [
+    { kind: 'fill', d: circle(12, 12, 8.5) },
+    { kind: 'line', d: 'M12 7.5V12l3 2' },
+  ],
   alert: [
     { kind: 'fill', d: 'M12 3.5l9 16H3z' },
     { kind: 'line', d: ['M12 10v4', 'M12 16.8h.01'] },

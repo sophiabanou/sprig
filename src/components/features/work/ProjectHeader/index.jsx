@@ -2,12 +2,14 @@ import { memo, useCallback } from 'react'
 import Button from '../../../ui/Button'
 import Icon from '../../../ui/Icon'
 import IconButton from '../../../ui/IconButton'
+import TaskHoursText from '../../tasks/TaskHoursText'
 import styles from './ProjectHeader.module.css'
 
 /* The project name with its actions. An archived project only offers Restore. */
 function ProjectHeader({
   project = {},
   headingRef = null,
+  hours = 0,
   addLabel = '',
   onBack,
   onAdd,
@@ -34,6 +36,7 @@ function ProjectHeader({
       <h3 ref={headingRef} className={`${styles.name} textTitle`} tabIndex={-1} data-project-heading>
         {name}
       </h3>
+      {hours > 0 && <TaskHoursText hours={hours} label="Total time" />}
       {isArchived ? (
         <>
           <span className={`${styles.archived} textTag`}>

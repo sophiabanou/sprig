@@ -20,6 +20,9 @@ export const ENTRANCE_DELAY = {
   panel: 0.4,
 }
 
+/* Seconds a checked task waits in place, so the strike plays before it moves to the other list */
+export const TASK_MOVE_DELAY = 0.6
+
 /* A quick fade for swapping the last row of a list with its empty state */
 export const SWAP_DURATION = 0.15
 
