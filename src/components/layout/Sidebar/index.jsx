@@ -21,7 +21,7 @@ const INDICATOR_OPTIONS = {
   activeSelector: '[data-indicator-list] [aria-current="page"]',
 }
 
-function Sidebar({ route = ROUTES.HABITS } = {}) {
+function Sidebar({ route = ROUTES.HOME } = {}) {
   const { listRef, indicatorRef } = useSlidingIndicator(route, INDICATOR_OPTIONS)
   const previousRoute = usePreviousValue(route)
   const activeTone = NAV_ITEMS.find((item) => item.route === route)?.tone ?? 'lilac'
@@ -29,7 +29,7 @@ function Sidebar({ route = ROUTES.HABITS } = {}) {
 
   return (
     <aside className={styles.sidebar}>
-      <Brand />
+      <Brand isActive={route === ROUTES.HOME} />
       <nav ref={listRef} aria-label="Main" className={styles.nav}>
         <ul className={styles.list} data-indicator-list>
           {NAV_ITEMS.map((item) => (

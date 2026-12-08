@@ -1,9 +1,18 @@
 .brand {
   display: flex;
   align-items: center;
+  align-self: flex-start;
   gap: var(--space-half);
   margin: 0;
   padding: 0;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .logo {

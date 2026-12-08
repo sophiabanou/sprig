@@ -1,6 +1,7 @@
 import AppShell from './components/layout/AppShell'
 import LiveRegion from './components/layout/LiveRegion'
 import Toast from './components/layout/Toast'
+import HomePanel from './components/features/home/HomePanel'
 import HabitsPanel from './components/features/habits/HabitsPanel'
 import TasksPanel from './components/features/tasks/TasksPanel'
 import WorkPanel from './components/features/work/WorkPanel'
@@ -12,6 +13,7 @@ import { ROUTES, useRoute } from './hooks/useRoute'
 import { useRouteFocus } from './hooks/useRouteFocus'
 
 const PANELS = {
+  [ROUTES.HOME]: HomePanel,
   [ROUTES.HABITS]: HabitsPanel,
   [ROUTES.TASKS]: TasksPanel,
   [ROUTES.WORK]: WorkPanel,
@@ -26,7 +28,7 @@ export default function App() {
   useApplyMotion()
   const route = useRoute()
   const mainRef = useRouteFocus(route)
-  const Panel = PANELS[route] ?? HabitsPanel
+  const Panel = PANELS[route] ?? HomePanel
 
   return (
     <>
