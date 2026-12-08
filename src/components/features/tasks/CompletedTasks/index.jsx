@@ -3,20 +3,19 @@ import { useChevronTurn } from '../../../../hooks/useChevronTurn'
 import { useSettingsStore } from '../../../../store/useSettingsStore'
 import FieldReveal from '../../../ui/FieldReveal'
 import Icon from '../../../ui/Icon'
-import ProjectTaskList from '../ProjectTaskList'
 import styles from './CompletedTasks.module.css'
 
-/* Done tasks under the open ones, folded away under a toggle that is remembered across projects and visits */
-function CompletedTasks({ tasks = [], projectId = '', toggleRef = null, movingIds, onToggle, onMove, onEdit, onDelete } = {}) {
+/* Done tasks under the open ones, folded away under a toggle that is remembered across pages and visits */
+function CompletedTasks({ count = 0, toggleRef = null, children = null } = {}) {
   const listId = useId()
   const isShown = useSettingsStore((state) => state.isCompletedShown)
   const toggleCompletedShown = useSettingsStore((state) => state.toggleCompletedShown)
   const chevronRef = useChevronTurn(isShown)
 
-  if (tasks.length === 0) return null
+  if (count === 0) return null
 
   return (
-    <section className={styles.completed}>
+    <section className={styles.completed} data-reveal="list-footer">
       <button
         ref={toggleRef}
         type="button"
@@ -29,21 +28,10 @@ function CompletedTasks({ tasks = [], projectId = '', toggleRef = null, movingId
           <Icon name="chevronRight" size="sm" />
         </span>
         <span>Completed</span>
-        <span>{tasks.length}</span>
+        <span>{count}</span>
       </button>
       <FieldReveal isVisible={isShown}>
-        <div id={listId}>
-          <ProjectTaskList
-            tasks={tasks}
-            projectId={projectId}
-            label="Completed tasks"
-            movingIds={movingIds}
-            onToggle={onToggle}
-            onMove={onMove}
-            onEdit={onEdit}
-            onDelete={onDelete}
-          />
-        </div>
+        <div id={listId}>{children}</div>
       </FieldReveal>
     </section>
   )

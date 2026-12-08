@@ -8,12 +8,14 @@ const HEADING = '[data-reveal="list-heading"]'
 const BODY = '[data-reveal="list-body"]'
 /* Only the rows of a list, not list items nested deeper. Grouped lists mark their headings and rows as items. */
 const ROWS = `${BODY} > ul > li, ${BODY} [data-reveal="item"]`
+const FOOTER = '[data-reveal="list-footer"]'
 
 /*
   Reveals the panel when the page renders, just after the header and tabs, and again whenever its content changes.
   A link to a section scrolls past the header, so the panel then plays at once instead of waiting for it.
   A list card plays in two parts: the heading slides in from the side while its illustration pops in,
   then each row rises on its own, one after another. A list with no rows, and anything else, rises as a whole.
+  A footer under the list, such as the Completed fold, rises last.
   With hasSharedHeading, a change of key keeps the heading still, for panels whose states share one heading.
 */
 export function usePanelReveal(key = '', { hasSharedHeading = false } = {}) {
@@ -55,6 +57,10 @@ export function usePanelReveal(key = '', { hasSharedHeading = false } = {}) {
         timeline.from(ROWS, { y: ENTRANCE.rise, opacity: 0, stagger: ENTRANCE.stagger }, isHeadingStill ? 0 : ENTRANCE.stagger * 2)
       } else {
         timeline.from(BODY, { y: ENTRANCE.rise, opacity: 0 }, isHeadingStill ? 0 : ENTRANCE.stagger * 2)
+      }
+
+      if (panel.querySelector(FOOTER)) {
+        timeline.from(FOOTER, { y: ENTRANCE.rise, opacity: 0 }, `<+=${ENTRANCE.stagger * 2}`)
       }
     }, panelRef)
 
