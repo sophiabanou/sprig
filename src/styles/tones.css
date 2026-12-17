@@ -51,3 +51,11 @@
   --tone-solid: var(--tag-neutral-solid);
   --tone-vivid: var(--tag-neutral-vivid);
 }
+
+/* Custom tone: reads the hue set inline through getToneStyle, with colors built in theme.css */
+.toneCustom {
+  --tone-bg: var(--tag-custom);
+  --tone-fg: var(--tag-custom-fg);
+  --tone-solid: var(--tag-custom-solid);
+  --tone-vivid: var(--tag-custom-vivid);
+}

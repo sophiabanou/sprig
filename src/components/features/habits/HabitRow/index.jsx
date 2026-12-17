@@ -3,7 +3,7 @@ import { useHabitProgress } from '../../../../hooks/useHabitProgress'
 import { useHabitActions } from '../../../../hooks/useHabitActions'
 import { useRowExit } from '../../../../hooks/useRowExit'
 import { HABIT_LAYOUT, useSettingsStore } from '../../../../store/useSettingsStore'
-import { getToneClass } from '../../../../utils/tones'
+import { getToneClass, getToneStyle } from '../../../../utils/tones'
 import Checkbox from '../../../ui/Checkbox'
 import IconButton from '../../../ui/IconButton'
 import HabitPillButton from '../HabitPillButton'
@@ -50,6 +50,7 @@ function HabitRow({ habit = {}, onEdit, onDelete } = {}) {
     <li
       ref={rowRef}
       className={`${styles.row} ${isSimple ? styles.simple : ''} ${isSimple && !isSingle ? styles.indented : ''} ${getToneClass(color)}`}
+      style={getToneStyle(color)}
     >
       {isSimple ? (
         hasCheckbox && (
