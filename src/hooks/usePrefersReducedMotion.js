@@ -1,21 +1,13 @@
-import { useSyncExternalStore } from 'react'
-import { MOTION, useSettingsStore } from '../store/useSettingsStore'
+import { MOTION } from '../store/useSettingsStore'
+import { useMotionLevel } from './useMotionLevel'
 
-const QUERY = '(prefers-reduced-motion: reduce)'
-
-function subscribe(callback) {
-  const mediaQuery = window.matchMedia(QUERY)
-  mediaQuery.addEventListener('change', callback)
-  return () => mediaQuery.removeEventListener('change', callback)
-}
-
-function getSnapshot() {
-  return window.matchMedia(QUERY).matches
-}
-
-/* True when the device asks for reduced motion or animations are turned off in settings */
-export function usePrefersReducedMotion() {
-  const isSystemReduced = useSyncExternalStore(subscribe, getSnapshot)
-  const isSettingReduced = useSettingsStore((state) => state.motion === MOTION.REDUCED)
-  return isSystemReduced || isSettingReduced
+/*
+  True when the animation should not play. Most animations only play at full motion.
+  Interaction animations (hover, opening a modal, a dropdown or an accordion, habit rings
+  filling, confetti) also play at subtle motion, so they pass isInteraction and stop only
+  when animations are off or the device asks for reduced motion.
+*/
+export function usePrefersReducedMotion({ isInteraction = false } = {}) {
+  const level = useMotionLevel()
+  return isInteraction ? level === MOTION.REDUCED : level !== MOTION.FULL
 }

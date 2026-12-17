@@ -61,6 +61,33 @@
 
   --on-vivid: #16131e;
 
+  /* Custom tag: lightness and chroma for each role, joined in oklch with the hue a custom color picks */
+  --tag-custom-l: 93.5%;      --tag-custom-c: 0.035;
+  --tag-custom-fg-l: 42%;     --tag-custom-fg-c: 0.12;
+  --tag-custom-solid-l: 42%;  --tag-custom-solid-c: 0.12;
+  --tag-custom-vivid-l: 72%;  --tag-custom-vivid-c: 0.14;
+
+  /* Every hue at the vivid shade, for the hue slider track and the custom swatch */
+  --hue-spectrum: linear-gradient(
+    to right,
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 0),
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 60),
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 120),
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 180),
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 240),
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 300),
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 360)
+  );
+  --hue-wheel: conic-gradient(
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 0),
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 60),
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 120),
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 180),
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 240),
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 300),
+    oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) 360)
+  );
+
   /* Sky switch scene: aliases of the palette, so they follow the theme on their own */
   --scene-day: var(--tag-sky-vivid);
   --scene-night: var(--tag-lilac-fg);
@@ -120,7 +147,7 @@
   --size-number-input: 4rem;
   --size-field-short: 200px;
   --size-sidebar: 240px;
-  --size-content: 960px;
+  --size-content: 1080px;
   --size-sky-switch-width: 104px;
   --size-sky-switch-height: 48px;
   --size-ring-gap: 2px;
@@ -138,6 +165,9 @@
   --size-empty: 112px;
   --size-project-list: 280px;
   --size-project-dot: 10px;
+  --size-hue-track: 12px;
+  --size-hue-thumb: 22px;
+  --size-hue-thumb-border: 3px;
   --size-check-border: 1.5px;
   --rotate-watermark: -14deg;
   --watermark-opacity: 1;
@@ -202,6 +232,10 @@
 
   --on-vivid: #131118;
 
+  --tag-custom-l: 84%;        --tag-custom-c: 0.08;
+  --tag-custom-fg-l: 30%;     --tag-custom-fg-c: 0.08;
+  --tag-custom-solid-l: 84%;  --tag-custom-solid-c: 0.08;
+
   --success: #9cd4b6;
   --danger: #f85149;
   --focus-ring: 0 0 0 3px rgba(202, 198, 255, 0.35);
@@ -243,6 +277,14 @@
   :root {
     --duration-hover: 0ms;
   }
+}
+
+/* Custom tone colors: built on the element so they read the hue it sets, with the lightness of the current theme */
+.toneCustom {
+  --tag-custom: oklch(var(--tag-custom-l) var(--tag-custom-c) var(--tone-hue, 0));
+  --tag-custom-fg: oklch(var(--tag-custom-fg-l) var(--tag-custom-fg-c) var(--tone-hue, 0));
+  --tag-custom-solid: oklch(var(--tag-custom-solid-l) var(--tag-custom-solid-c) var(--tone-hue, 0));
+  --tag-custom-vivid: oklch(var(--tag-custom-vivid-l) var(--tag-custom-vivid-c) var(--tone-hue, 0));
 }
 
 /* Base: 62.5% makes 1rem equal 10px at the default browser size */

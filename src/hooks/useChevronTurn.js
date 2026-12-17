@@ -10,7 +10,7 @@ import { useReducedMotionRef } from './useReducedMotionRef'
 export function useChevronTurn(isOpen = false) {
   const chevronRef = useRef(null)
   const previousRef = useRef(isOpen)
-  const reducedMotionRef = useReducedMotionRef()
+  const reducedMotionRef = useReducedMotionRef({ isInteraction: true })
 
   useLayoutEffect(() => {
     const chevron = chevronRef.current

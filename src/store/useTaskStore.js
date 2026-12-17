@@ -1,10 +1,10 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-/* Version 2 adds projectId. Tasks saved before it are personal tasks. */
+/* Version 2 adds projectId, so tasks saved before it are personal tasks. Version 3 adds hoursSpent. */
 function migrate(persisted = {}, version = 0) {
-  if (version >= 2) return persisted
-  const tasks = (persisted.tasks ?? []).map((task) => ({ projectId: null, ...task }))
+  if (version >= 3) return persisted
+  const tasks = (persisted.tasks ?? []).map((task) => ({ projectId: null, hoursSpent: null, ...task }))
   return { ...persisted, tasks }
 }
 
@@ -14,7 +14,7 @@ export const useTaskStore = create(
     (set, get) => ({
       tasks: [],
 
-      addTask: ({ title = '', description = '', dueDate = null, projectId = null } = {}) => {
+      addTask: ({ title = '', description = '', dueDate = null, projectId = null, hoursSpent = null } = {}) => {
         const trimmedTitle = title.trim()
         if (!trimmedTitle) return null
 
@@ -24,6 +24,7 @@ export const useTaskStore = create(
           description: description.trim(),
           dueDate,
           projectId,
+          hoursSpent,
           isDone: false,
           createdAt: Date.now(),
           completedAt: null,
@@ -64,9 +65,30 @@ export const useTaskStore = create(
           return { tasks }
         }),
 
+      /* Removes every task of a project. Returns each task with its place, in list order, for restoreTasks. */
+      removeProjectTasks: (projectId) => {
+        const { tasks } = get()
+        const removed = tasks
+          .map((task, index) => ({ task, index }))
+          .filter(({ task }) => task.projectId === projectId)
+        if (removed.length > 0) set({ tasks: tasks.filter((task) => task.projectId !== projectId) })
+        return removed
+      },
+
+      /* Inserting in list order puts every task back at its old place */
+      restoreTasks: (entries = []) =>
+        set((state) => {
+          const tasks = [...state.tasks]
+          entries.forEach(({ task = null, index = 0 } = {}) => {
+            if (!task || tasks.some((item) => item.id === task.id)) return
+            tasks.splice(Math.min(index, tasks.length), 0, task)
+          })
+          return { tasks }
+        }),
+
       clearCompleted: (projectId = null) =>
         set((state) => ({ tasks: state.tasks.filter((task) => !task.isDone || task.projectId !== projectId) })),
     }),
-    { name: 'todo-tasks', version: 2, migrate },
+    { name: 'todo-tasks', version: 3, migrate },
   ),
 )

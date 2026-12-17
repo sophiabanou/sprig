@@ -4,7 +4,8 @@ import SegmentedControl from '../../../ui/SegmentedControl'
 import SettingCard from '../SettingCard'
 
 const MOTION_OPTIONS = [
-  { value: MOTION.FULL, label: 'On' },
+  { value: MOTION.FULL, label: 'Full' },
+  { value: MOTION.SUBTLE, label: 'Subtle' },
   { value: MOTION.REDUCED, label: 'Off' },
 ]
 
@@ -18,7 +19,7 @@ function MotionSetting() {
   return (
     <SettingCard
       title={TITLE}
-      description="Turn off movement like sliding lists, typing text and confetti. If your device is set to reduce motion, animations stay off."
+      description="Subtle keeps only hover effects, opening menus, panels and folded lists, habit rings filling, and confetti. Off removes movement entirely. If your device is set to reduce motion, animations stay off."
       descriptionId={descriptionId}
       control={
         <SegmentedControl

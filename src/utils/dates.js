@@ -103,3 +103,17 @@ export function formatFieldDate(key = '') {
 export function formatMonth(monthKey = '') {
   return MONTH_FORMAT.format(fromDateKey(`${monthKey}-01`))
 }
+
+/* Greeting helpers */
+
+export function getDayPart(date = new Date()) {
+  const hour = date.getHours()
+  if (hour >= 5 && hour < 12) return 'morning'
+  if (hour >= 12 && hour < 18) return 'afternoon'
+  return 'evening'
+}
+
+export function msUntilNextHour(now = new Date()) {
+  const nextHour = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() + 1)
+  return nextHour - now
+}

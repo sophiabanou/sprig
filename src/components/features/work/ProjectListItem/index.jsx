@@ -1,5 +1,5 @@
 import { memo, useCallback } from 'react'
-import { getToneClass } from '../../../../utils/tones'
+import { getToneClass, getToneStyle } from '../../../../utils/tones'
 import VisuallyHidden from '../../../ui/VisuallyHidden'
 import styles from './ProjectListItem.module.css'
 
@@ -13,6 +13,7 @@ function ProjectListItem({ project = {}, isSelected = false, onSelect } = {}) {
       <button
         type="button"
         className={`${styles.item} ${getToneClass(tone)}`}
+        style={getToneStyle(tone)}
         data-project-id={id}
         aria-current={isSelected ? 'true' : undefined}
         onClick={handleClick}

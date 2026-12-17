@@ -3,18 +3,27 @@ import { useAnnouncerStore } from '../store/useAnnouncerStore'
 import { useProjectStore } from '../store/useProjectStore'
 import { useToastStore } from '../store/useToastStore'
 import { useFormDrawer } from './useFormDrawer'
+import { useProjectDelete } from './useProjectDelete'
+
+/* The project to open once the given one is put away: the next active one, or the one before it */
+const getNeighbor = (projects = [], id = '') => {
+  const index = projects.findIndex((project) => project.id === id)
+  if (index === -1) return null
+  return projects[index + 1] ?? projects[index - 1] ?? null
+}
 
 /*
-  Adding, editing, archiving and restoring projects. The drawer holds the project form for a new project or
-  the one being edited. Archiving opens the next active project and offers to undo it in a toast, which
-  returns focus to the page heading when it closes.
+  Adding, editing, archiving, restoring and deleting projects. The drawer holds the project form for a new project or
+  the one being edited. Archiving and deleting open the next active project and offer to undo it in a toast, which
+  returns focus to the page heading when it closes. Deleting starts from the drawer, so it waits until the drawer has closed.
 */
 export function useProjectActions({ activeProjects = [], headingRef = null, onAdded, selectProject } = {}) {
   const setArchived = useProjectStore((state) => state.setArchived)
   const announce = useAnnouncerStore((state) => state.announce)
   const showToast = useToastStore((state) => state.showToast)
-  const { isOpen, formKey, handleOpen, handleClose, handleClosed, closeWithMessage } = useFormDrawer()
+  const { isOpen, formKey, handleOpen, handleClose, handleClosed, closeThen, closeWithMessage } = useFormDrawer()
   const [editingProject, setEditingProject] = useState(null)
+  const { handleDelete: deleteProject } = useProjectDelete({ headingRef, selectProject })
 
   const handleNew = useCallback(() => {
     setEditingProject(null)
@@ -44,8 +53,7 @@ export function useProjectActions({ activeProjects = [], headingRef = null, onAd
 
   const handleArchive = useCallback(
     ({ id = '', name = '' } = {}) => {
-      const index = activeProjects.findIndex((project) => project.id === id)
-      const nextProject = activeProjects[index + 1] ?? activeProjects[index - 1] ?? null
+      const nextProject = getNeighbor(activeProjects, id)
       setArchived(id, true)
       selectProject?.(nextProject?.id ?? null)
       announce(`Project archived: ${name}`)
@@ -71,6 +79,16 @@ export function useProjectActions({ activeProjects = [], headingRef = null, onAd
     [setArchived, announce],
   )
 
+  const handleDelete = useCallback(
+    (project = {}) =>
+      closeThen(() => {
+        const nextProject = getNeighbor(activeProjects, project.id)
+        deleteProject(project)
+        selectProject?.(nextProject?.id ?? null)
+      }),
+    [activeProjects, closeThen, deleteProject, selectProject],
+  )
+
   return {
     isOpen,
     formKey,
@@ -81,6 +99,7 @@ export function useProjectActions({ activeProjects = [], headingRef = null, onAd
     handleSave,
     handleArchive,
     handleRestore,
+    handleDelete,
     handleClose,
     handleClosed,
   }

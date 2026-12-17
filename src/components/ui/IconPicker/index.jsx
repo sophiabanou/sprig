@@ -2,7 +2,7 @@ import { memo, useCallback, useId } from 'react'
 import { ICON_LABELS } from '../../../assets/icons/icons'
 import { useChangePop } from '../../../hooks/useChangePop'
 import { usePopover } from '../../../hooks/usePopover'
-import { getToneClass } from '../../../utils/tones'
+import { getToneClass, getToneStyle } from '../../../utils/tones'
 import Button from '../Button'
 import Icon from '../Icon'
 import Popover from '../Popover'
@@ -47,7 +47,7 @@ function IconPicker({ icons = [], iconTones = EMPTY_TONES, value = '', tone = ''
       <span className={`${styles.label} textLabel`} aria-hidden="true">
         Icon
       </span>
-      <div ref={anchorRef} className={`${styles.anchor} ${getToneClass(currentTone)}`}>
+      <div ref={anchorRef} className={`${styles.anchor} ${getToneClass(currentTone)}`} style={getToneStyle(currentTone)}>
         <Button variant="secondary" hasLift={false} popoverTarget={popoverId} ariaDescribedBy={currentId}>
           <span ref={currentIconRef} className={styles.current}>
             <Icon name={value} />
@@ -69,6 +69,7 @@ function IconPicker({ icons = [], iconTones = EMPTY_TONES, value = '', tone = ''
               <label
                 key={icon}
                 className={`${styles.option} ${getToneClass(icon === value ? currentTone : iconTones[icon] ?? tone)}`}
+                style={getToneStyle(icon === value ? currentTone : iconTones[icon] ?? tone)}
               >
                 <input
                   type="radio"

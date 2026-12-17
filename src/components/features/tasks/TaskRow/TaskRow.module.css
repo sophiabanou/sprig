@@ -42,6 +42,12 @@
   --strike: 1;
 }
 
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+}
+
 .description {
   margin-top: var(--space-1);
   white-space: pre-line;

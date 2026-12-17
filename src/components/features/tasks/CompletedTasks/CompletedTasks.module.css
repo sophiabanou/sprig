@@ -1,0 +1,38 @@
+.completed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* No side padding, so the chevron lines up with the left edge of the card above. Hover darkens the text instead of filling a pill. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: flex-start;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  color: var(--fg-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: color var(--duration-hover) var(--ease-hover);
+}
+
+.toggle:hover {
+  color: var(--fg);
+}
+
+.toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Points right when folded and down when open; useChevronTurn animates between the two */
+.chevron {
+  display: inline-flex;
+}
+
+.toggle[aria-expanded="true"] .chevron {
+  transform: rotate(90deg);
+}

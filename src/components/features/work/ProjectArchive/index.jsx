@@ -31,7 +31,7 @@ function ProjectArchive({ projects = [], selectedId = null, isSearching = false,
           <Icon name="chevronRight" size="sm" />
         </span>
       </button>
-      <FieldReveal isVisible={isShown}>
+      <FieldReveal isVisible={isShown} isInteraction>
         <ul id={listId} className={styles.list} aria-label="Archived projects">
           {projects.map((project) => (
             <ProjectListItem key={project.id} project={project} isSelected={project.id === selectedId} onSelect={onSelect} />

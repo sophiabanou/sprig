@@ -1,0 +1,80 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.label {
+  color: var(--fg-label);
+}
+
+.name {
+  color: var(--fg-muted);
+}
+
+/* ===== Range input ===== */
+
+.input {
+  appearance: none;
+  width: 100%;
+  height: var(--size-hue-thumb);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.input::-webkit-slider-runnable-track {
+  height: var(--size-hue-track);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-control);
+  background: var(--hue-spectrum);
+}
+
+.input::-moz-range-track {
+  height: var(--size-hue-track);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-control);
+  background: var(--hue-spectrum);
+}
+
+/* The surface border and the ink ring around it keep the thumb visible over every hue in both themes */
+.input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--size-hue-thumb);
+  height: var(--size-hue-thumb);
+  margin-top: calc((var(--size-hue-track) - var(--size-hue-thumb)) / 2 - 1px);
+  border-radius: var(--radius-pill);
+  border: var(--size-hue-thumb-border) solid var(--surface);
+  background: var(--tone-vivid);
+  box-shadow: 0 0 0 1px var(--fg);
+}
+
+.input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--size-hue-thumb);
+  height: var(--size-hue-thumb);
+  border-radius: var(--radius-pill);
+  border: var(--size-hue-thumb-border) solid var(--surface);
+  background: var(--tone-vivid);
+  box-shadow: 0 0 0 1px var(--fg);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 1px var(--fg), var(--focus-ring);
+}
+
+.input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 1px var(--fg), var(--focus-ring);
+}

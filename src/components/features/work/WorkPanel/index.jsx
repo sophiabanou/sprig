@@ -50,6 +50,7 @@ function WorkPanel() {
     handleSave,
     handleArchive,
     handleRestore,
+    handleDelete,
     handleClose,
     handleClosed,
   } = useProjectActions({ activeProjects, headingRef, onAdded: handleAdded, selectProject })
@@ -135,6 +136,7 @@ function WorkPanel() {
           headerAction={closeButton}
           onAdd={handleAdd}
           onSave={handleSave}
+          onDelete={handleDelete}
         />
       </Drawer>
     </>

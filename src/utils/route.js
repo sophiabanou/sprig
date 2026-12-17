@@ -7,7 +7,3 @@ export function parseHash(hash = '') {
 export function getRouteSection() {
   return parseHash(window.location.hash).section
 }
-
-export const ROUTE_SECTIONS = {
-  WISH_CATEGORIES: 'categories',
-}

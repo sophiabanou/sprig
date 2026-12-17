@@ -11,11 +11,12 @@ const part = (name = '') => `[data-sky="${name}"]`
   Plays the sky switch between day and night. The sky color and the orb color follow --night, a number from 0 to 1
   that the CSS mixes into the scene tokens. Going to night, the clouds sink away, the rays fold into the sun as it rolls
   right, a bite slides over it to carve the moon and the stars pop in, then twinkle. Going to day plays it in reverse.
-  It shares the button ref with useLiftHover. On hover the orb peeks toward the other side. The first run and reduced motion jump straight to the end.
+  It shares the button ref with useLiftHover. On hover the orb peeks toward the other side, also at subtle motion. The first run and reduced motion jump straight to the end.
 */
 export function useSkySwitch(switchRef = null, isNight = false) {
   const isFirstRunRef = useRef(true)
   const prefersReducedMotion = usePrefersReducedMotion()
+  const prefersReducedHover = usePrefersReducedMotion({ isInteraction: true })
 
   useLayoutEffect(() => {
     const button = switchRef.current
@@ -79,7 +80,7 @@ export function useSkySwitch(switchRef = null, isNight = false) {
 
   useEffect(() => {
     const button = switchRef.current
-    if (!button || prefersReducedMotion) return undefined
+    if (!button || prefersReducedHover) return undefined
     const peek = button.querySelector(part('peek'))
 
     const isMouse = (event) => event.pointerType !== 'touch'
@@ -97,5 +98,5 @@ export function useSkySwitch(switchRef = null, isNight = false) {
       button.removeEventListener('pointerleave', handlePointerLeave)
       gsap.killTweensOf(peek)
     }
-  }, [switchRef, prefersReducedMotion])
+  }, [switchRef, prefersReducedHover])
 }

@@ -1,16 +1,18 @@
 import { memo } from 'react'
+import { ROUTES } from '../../../hooks/useRoute'
 import Illustration from '../../ui/Illustration'
 import VisuallyHidden from '../../ui/VisuallyHidden'
 import Wordmark from '../../ui/Wordmark'
 import styles from './Brand.module.css'
 
-function Brand({ name = 'Sprig' } = {}) {
+/* The logo doubles as the link to the home page */
+function Brand({ name = 'Sprig', isActive = false } = {}) {
   return (
-    <p className={styles.brand}>
+    <a href={`#/${ROUTES.HOME}`} className={styles.brand} aria-current={isActive ? 'page' : undefined}>
       <Illustration name="logo" className={styles.logo} />
       <Wordmark className={styles.wordmark} />
       <VisuallyHidden>{name}</VisuallyHidden>
-    </p>
+    </a>
   )
 }
 

@@ -9,11 +9,11 @@ import { useReducedMotionRef } from './useReducedMotionRef'
   content fades first, then the space closes and the piece unmounts. Nothing is clipped, so borders and
   the focus ring stay whole. Pieces already visible on the first render appear without motion.
 */
-export function useFieldReveal(isVisible = true) {
+export function useFieldReveal(isVisible = true, { isInteraction = false } = {}) {
   const revealRef = useRef(null)
   const hasRunRef = useRef(false)
   const [isRendered, setIsRendered] = useState(isVisible)
-  const reducedMotionRef = useReducedMotionRef()
+  const reducedMotionRef = useReducedMotionRef({ isInteraction })
 
   if (isVisible && !isRendered) setIsRendered(true)
 
