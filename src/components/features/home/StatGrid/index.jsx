@@ -1,7 +1,6 @@
 import { memo, useId } from 'react'
 import { useHabitStats } from '../../../../hooks/useHabitStats'
 import { useTaskStats } from '../../../../hooks/useTaskStats'
-import { useWishStats } from '../../../../hooks/useWishStats'
 import { useWorkStats } from '../../../../hooks/useWorkStats'
 import { ROUTES } from '../../../../hooks/useRoute'
 import StatTile from '../StatTile'
@@ -12,7 +11,6 @@ function StatGrid() {
   const habitStats = useHabitStats()
   const taskStats = useTaskStats()
   const workStats = useWorkStats()
-  const wishStats = useWishStats()
 
   return (
     <section className={styles.section} aria-labelledby={headingId}>
@@ -46,14 +44,6 @@ function StatGrid() {
             tone="mint"
             stats={workStats}
             emptyText="No projects yet. Start one to track your hours."
-          />
-          <StatTile
-            title="Wishlist"
-            href={`#/${ROUTES.WISHLIST}`}
-            icon="gift"
-            tone="lilac"
-            stats={wishStats}
-            emptyText="No wishes yet. Save something you would love."
           />
         </ul>
       </div>

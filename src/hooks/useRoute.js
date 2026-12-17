@@ -6,7 +6,6 @@ export const ROUTES = {
   HABITS: 'habits',
   TASKS: 'tasks',
   WORK: 'work',
-  WISHLIST: 'wishlist',
   SETTINGS: 'settings',
 }
 

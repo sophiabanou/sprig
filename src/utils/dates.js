@@ -117,7 +117,3 @@ export function msUntilNextHour(now = new Date()) {
   const nextHour = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() + 1)
   return nextHour - now
 }
-
-export function startOfMonth(date = new Date()) {
-  return new Date(date.getFullYear(), date.getMonth(), 1)
-}

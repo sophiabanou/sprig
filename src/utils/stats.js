@@ -1,6 +1,5 @@
 import { getPeriodKey, HABIT_FREQUENCY } from '../store/useHabitStore'
-import { addDays, daysBetween, fromDateKey, startOfMonth, startOfWeek, toDateKey } from './dates'
-import { formatPrice, sumPrices } from './wishes'
+import { addDays, daysBetween, fromDateKey, startOfWeek, toDateKey } from './dates'
 import { sumHours } from './tasks'
 
 /* Formatting */
@@ -118,23 +117,6 @@ export function getWorkStats(projects = [], tasks = [], todayKey = toDateKey()) 
       { label: 'Active projects', value: String(projects.filter((project) => !project.isArchived).length) },
       { label: 'Open tasks', value: String(work.filter((task) => !task.isDone).length) },
       { label: 'Done this week', value: String(doneThisWeek.length) },
-    ],
-  }
-}
-
-/* Wishlist */
-
-export function getWishStats(wishes = [], todayKey = toDateKey()) {
-  const monthStart = startOfMonth(fromDateKey(todayKey)).getTime()
-  const wanted = wishes.filter((wish) => !wish.isBought)
-  const hasPrices = wanted.some((wish) => wish.price !== null)
-
-  return {
-    isEmpty: wishes.length === 0,
-    primary: { label: 'Wanted', value: formatCount(wanted.length, 'wish', 'wishes') },
-    details: [
-      { label: 'Total', value: hasPrices ? formatPrice(sumPrices(wanted)) : 'No prices' },
-      { label: 'Got this month', value: String(wishes.filter((wish) => wish.isBought && (wish.boughtAt ?? 0) >= monthStart).length) },
     ],
   }
 }

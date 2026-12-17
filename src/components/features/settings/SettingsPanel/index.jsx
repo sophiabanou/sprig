@@ -5,7 +5,6 @@ import HabitLayoutSetting from '../HabitLayoutSetting'
 import MotionSetting from '../MotionSetting'
 import SettingsSection from '../SettingsSection'
 import ThemeSetting from '../ThemeSetting'
-import WishCategoriesSetting from '../WishCategoriesSetting'
 import styles from './SettingsPanel.module.css'
 
 function SettingsPanel() {
@@ -27,7 +26,6 @@ function SettingsPanel() {
         <SettingsSection title="Habits">
           <HabitLayoutSetting />
         </SettingsSection>
-        <WishCategoriesSetting />
       </div>
     </>
   )
