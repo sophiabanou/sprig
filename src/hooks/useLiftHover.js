@@ -12,7 +12,7 @@ export function useLiftHover(isDisabled = false) {
   const buttonRef = useRef(null)
   const faceRef = useRef(null)
   const shadowRef = useRef(null)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const prefersReducedMotion = usePrefersReducedMotion({ isInteraction: true })
 
   useEffect(() => {
     const button = buttonRef.current

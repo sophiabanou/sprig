@@ -6,7 +6,7 @@ import { useReducedMotionRef } from './useReducedMotionRef'
 export function useConfettiBurst(isActive = false) {
   const confettiRef = useRef(null)
   const previousActiveRef = useRef(isActive)
-  const reducedMotionRef = useReducedMotionRef()
+  const reducedMotionRef = useReducedMotionRef({ isInteraction: true })
 
   useLayoutEffect(() => {
     const hasTurnedOn = isActive && !previousActiveRef.current

@@ -15,7 +15,7 @@ export function useDrawerTransition(isOpen = false) {
   const scrimRef = useRef(null)
   const panelRef = useRef(null)
   const timelineRef = useRef(null)
-  const reducedMotionRef = useReducedMotionRef()
+  const reducedMotionRef = useReducedMotionRef({ isInteraction: true })
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current

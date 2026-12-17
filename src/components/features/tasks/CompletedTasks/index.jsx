@@ -30,7 +30,7 @@ function CompletedTasks({ count = 0, toggleRef = null, children = null } = {}) {
         <span>Completed</span>
         <span>{count}</span>
       </button>
-      <FieldReveal isVisible={isShown}>
+      <FieldReveal isVisible={isShown} isInteraction>
         <div id={listId}>{children}</div>
       </FieldReveal>
     </section>

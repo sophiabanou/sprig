@@ -12,7 +12,7 @@ export function usePopover() {
   const anchorRef = useRef(null)
   const panelRef = useRef(null)
   const [isOpen, setIsOpen] = useState(false)
-  const reducedMotionRef = useReducedMotionRef()
+  const reducedMotionRef = useReducedMotionRef({ isInteraction: true })
 
   const place = useCallback(() => {
     const anchor = anchorRef.current

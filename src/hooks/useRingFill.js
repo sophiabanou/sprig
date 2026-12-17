@@ -12,7 +12,7 @@ const FILL = '[data-ring-fill]'
 export function useRingFill(count = 0) {
   const ringRef = useRef(null)
   const previousCountRef = useRef(null)
-  const reducedMotionRef = useReducedMotionRef()
+  const reducedMotionRef = useReducedMotionRef({ isInteraction: true })
 
   useLayoutEffect(() => {
     const ring = ringRef.current

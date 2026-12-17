@@ -14,7 +14,7 @@ const DISMISS_VELOCITY = 0.5
 */
 export function useSheetSwipe({ panelRef, scrimRef, onDismiss } = {}) {
   const onDismissRef = useRef(onDismiss)
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const prefersReducedMotion = usePrefersReducedMotion({ isInteraction: true })
 
   useEffect(() => {
     onDismissRef.current = onDismiss

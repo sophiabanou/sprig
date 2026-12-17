@@ -8,6 +8,7 @@ export const HABIT_LAYOUT = {
 
 export const MOTION = {
   FULL: 'full',
+  SUBTLE: 'subtle',
   REDUCED: 'reduced',
 }
 
