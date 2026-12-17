@@ -7,8 +7,8 @@ import Icon from '../../../ui/Icon'
 import TextField from '../../../ui/TextField'
 import styles from './ProjectForm.module.css'
 
-/* Adds a new project, or edits the given one when project is set */
-function ProjectForm({ project = null, headerAction = null, onAdd, onSave } = {}) {
+/* Adds a new project, or edits the given one when project is set. An edited project can also be deleted when onDelete is set. */
+function ProjectForm({ project = null, headerAction = null, onAdd, onSave, onDelete } = {}) {
   const addProject = useProjectStore((state) => state.addProject)
   const updateProject = useProjectStore((state) => state.updateProject)
   const headingId = useId()
@@ -30,6 +30,8 @@ function ProjectForm({ project = null, headerAction = null, onAdd, onSave } = {}
     [project, updateProject, onSave],
   )
 
+  const handleDelete = useCallback(() => onDelete?.(project), [project, onDelete])
+
   const { formRef, errors, name, tone, handleNameChange, handleToneChange, handleSubmit } = useProjectForm({
     onSubmit: isEditing ? handleUpdate : handleCreate,
     project,
@@ -45,10 +47,18 @@ function ProjectForm({ project = null, headerAction = null, onAdd, onSave } = {}
       </div>
       <TextField label="Project" value={name} onChange={handleNameChange} error={errors.name} isRequired isAutoFocused />
       <ColorPicker value={tone} onChange={handleToneChange} />
-      <Button type="submit" size="lg" className={styles.submit}>
-        <Icon name={isEditing ? 'check' : 'plus'} />
-        {isEditing ? 'Save changes' : 'Add project'}
-      </Button>
+      <div className={styles.actions}>
+        {isEditing && onDelete && (
+          <Button variant="secondary" size="lg" className={styles.action} onClick={handleDelete}>
+            <Icon name="trash" />
+            Delete project
+          </Button>
+        )}
+        <Button type="submit" size="lg" className={styles.action}>
+          <Icon name={isEditing ? 'check' : 'plus'} />
+          {isEditing ? 'Save changes' : 'Add project'}
+        </Button>
+      </div>
     </form>
   )
 }

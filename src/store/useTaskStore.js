@@ -65,6 +65,27 @@ export const useTaskStore = create(
           return { tasks }
         }),
 
+      /* Removes every task of a project. Returns each task with its place, in list order, for restoreTasks. */
+      removeProjectTasks: (projectId) => {
+        const { tasks } = get()
+        const removed = tasks
+          .map((task, index) => ({ task, index }))
+          .filter(({ task }) => task.projectId === projectId)
+        if (removed.length > 0) set({ tasks: tasks.filter((task) => task.projectId !== projectId) })
+        return removed
+      },
+
+      /* Inserting in list order puts every task back at its old place */
+      restoreTasks: (entries = []) =>
+        set((state) => {
+          const tasks = [...state.tasks]
+          entries.forEach(({ task = null, index = 0 } = {}) => {
+            if (!task || tasks.some((item) => item.id === task.id)) return
+            tasks.splice(Math.min(index, tasks.length), 0, task)
+          })
+          return { tasks }
+        }),
+
       clearCompleted: (projectId = null) =>
         set((state) => ({ tasks: state.tasks.filter((task) => !task.isDone || task.projectId !== projectId) })),
     }),
