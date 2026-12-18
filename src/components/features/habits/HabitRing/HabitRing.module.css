@@ -57,6 +57,11 @@
   transition: background-color var(--duration-hover) var(--ease-hover);
 }
 
+.badge > svg {
+  width: var(--size-ring-icon);
+  height: var(--size-ring-icon);
+}
+
 .ring:not([aria-disabled="true"]):hover .badge {
   background: var(--border);
 }

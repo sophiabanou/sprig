@@ -3,6 +3,8 @@ import { useProjectStore } from '../../../../store/useProjectStore'
 import { useProjectForm } from '../../../../hooks/useProjectForm'
 import Button from '../../../ui/Button'
 import ColorPicker from '../../../ui/ColorPicker'
+import FormFooter from '../../../ui/FormFooter'
+import FormHeader from '../../../ui/FormHeader'
 import Icon from '../../../ui/Icon'
 import TextField from '../../../ui/TextField'
 import styles from './ProjectForm.module.css'
@@ -39,26 +41,21 @@ function ProjectForm({ project = null, headerAction = null, onAdd, onSave, onDel
 
   return (
     <form ref={formRef} className={styles.form} aria-labelledby={headingId} onSubmit={handleSubmit} noValidate>
-      <div className={styles.header}>
-        <h2 id={headingId} className={`${styles.title} textHeadingBold`}>
-          {isEditing ? 'Edit project' : 'New project'}
-        </h2>
-        {headerAction}
-      </div>
+      <FormHeader id={headingId} title={isEditing ? 'Edit project' : 'New project'} action={headerAction} />
       <TextField label="Project" value={name} onChange={handleNameChange} error={errors.name} isRequired isAutoFocused />
       <ColorPicker value={tone} onChange={handleToneChange} />
-      <div className={styles.actions}>
+      <FormFooter>
         {isEditing && onDelete && (
-          <Button variant="secondary" size="lg" className={styles.action} onClick={handleDelete}>
+          <Button variant="secondary" size="lg" onClick={handleDelete}>
             <Icon name="trash" />
             Delete project
           </Button>
         )}
-        <Button type="submit" size="lg" className={styles.action}>
+        <Button type="submit" size="lg">
           <Icon name={isEditing ? 'check' : 'plus'} />
           {isEditing ? 'Save changes' : 'Add project'}
         </Button>
-      </div>
+      </FormFooter>
     </form>
   )
 }

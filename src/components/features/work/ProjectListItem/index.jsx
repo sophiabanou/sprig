@@ -1,5 +1,6 @@
 import { memo, useCallback } from 'react'
 import { getToneClass, getToneStyle } from '../../../../utils/tones'
+import Icon from '../../../ui/Icon'
 import VisuallyHidden from '../../../ui/VisuallyHidden'
 import styles from './ProjectListItem.module.css'
 
@@ -26,6 +27,7 @@ function ProjectListItem({ project = {}, isSelected = false, onSelect } = {}) {
             <VisuallyHidden>{openCount === 1 ? ' open task' : ' open tasks'}</VisuallyHidden>
           </span>
         )}
+        <Icon name="chevronRight" size="sm" className={styles.chevron} />
       </button>
     </li>
   )

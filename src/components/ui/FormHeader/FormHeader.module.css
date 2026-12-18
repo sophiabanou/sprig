@@ -1,0 +1,22 @@
+/*
+  Sticks to the top edge of the scrolling drawer body and spans its full width, with a line underneath only.
+  Like the footer, the negative top and margins carry it out over the body's padding and its own padding
+  brings the title back in by the same amount.
+*/
+.header {
+  position: sticky;
+  top: calc(var(--drawer-padding-top) * -1);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: calc(var(--drawer-padding-top) * -1) calc(var(--drawer-padding) * -1) 0;
+  padding: var(--drawer-padding-top) var(--drawer-padding) var(--space-3);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+}

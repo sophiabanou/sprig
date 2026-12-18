@@ -19,8 +19,13 @@ function SegmentedControl({
   const { listRef, indicatorRef } = useSlidingIndicator(value, INDICATOR_OPTIONS)
 
   return (
-    <Fieldset legend={legend} isLegendHidden={isLegendHidden} describedBy={describedBy}>
-      <PillTrack trackRef={listRef} indicatorRef={indicatorRef} indicatorClassName={styles.indicator}>
+    <Fieldset legend={legend} isLegendHidden={isLegendHidden} describedBy={describedBy} className={styles.fieldset}>
+      <PillTrack
+        trackRef={listRef}
+        indicatorRef={indicatorRef}
+        className={styles.track}
+        indicatorClassName={styles.indicator}
+      >
         {options.map((option) => (
           <label key={option.value} className={`${styles.option} textButton`} data-toggle-option>
             <input

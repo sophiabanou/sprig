@@ -116,6 +116,7 @@
   /* Shape & spacing */
   --radius-sm: 6px;
   --radius-md: 10px;
+  --radius-lg: 20px;
   --radius-pill: 999px;
   --space-half: 2px;
   --space-1: 4px;
@@ -147,6 +148,9 @@
   --size-number-input: 4rem;
   --size-field-short: 200px;
   --size-sidebar: 240px;
+  /* The bottom tabs on phones: one tab, and the whole bar with its padding and top border */
+  --size-tab: 52px;
+  --size-tab-bar: calc(var(--size-tab) + 2 * var(--space-2) + 1px);
   --size-content: 1080px;
   --size-sky-switch-width: 104px;
   --size-sky-switch-height: 48px;
@@ -160,10 +164,13 @@
   --size-grabber-height: 4px;
   --size-ring-badge: 48px;
   --size-ring-inner: 35px;
+  --size-ring-icon: var(--size-icon-lg);
   --size-scrollbar: 10px;
   --size-watermark: 144px;
   --size-empty: 112px;
   --size-project-list: 280px;
+  /* Narrowest the project name gets before its actions wrap below it */
+  --size-project-name: 240px;
   --size-project-dot: 10px;
   --size-hue-track: 12px;
   --size-hue-thumb: 22px;
@@ -246,6 +253,14 @@
   color-scheme: dark;
 }
 
+/* Narrower side columns below 1200, so tablets keep room for the content */
+@media (max-width: 1200px) {
+  :root {
+    --size-sidebar: 200px;
+    --size-project-list: 240px;
+  }
+}
+
 /* Type scale below 768 */
 @media (max-width: 768px) {
   :root {
@@ -260,11 +275,14 @@
   }
 }
 
-/* Smaller illustrations below 576 */
+/* Smaller illustrations and larger habit rings below 576, so the rings are easy to tap */
 @media (max-width: 576px) {
   :root {
     --size-illustration: 40px;
     --size-watermark: 120px;
+    --size-ring-badge: 60px;
+    --size-ring-inner: 44px;
+    --size-ring-icon: 28px;
   }
 }
 
@@ -291,6 +309,13 @@
 html {
   font-size: 62.5%;
   scrollbar-gutter: stable;
+}
+
+/* Keeps focused and scrolled to elements clear of the bottom tabs on phones */
+@media (max-width: 576px) {
+  html {
+    scroll-padding-bottom: calc(var(--size-tab-bar) + var(--space-2));
+  }
 }
 
 body {

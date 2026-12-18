@@ -10,6 +10,11 @@
   overflow: clip;
 }
 
+/* Holds focus only for a moment while the panel enters, so it shows no ring */
+.dialog:focus {
+  outline: none;
+}
+
 .dialog::backdrop {
   background: transparent;
 }
@@ -24,10 +29,12 @@
   background: var(--scrim);
 }
 
-/* Side drawer */
+/* Side drawer. The panel is a fixed frame and the body inside it scrolls, so the grabber and the pinned form actions stay in view */
 .panel {
   --drawer-from-x: 100%;
   --drawer-from-y: 0%;
+  --drawer-padding: var(--space-6);
+  --drawer-padding-top: var(--drawer-padding);
 
   position: absolute;
   display: flex;
@@ -38,40 +45,58 @@
   width: 100%;
   max-width: var(--size-drawer);
   box-sizing: border-box;
-  padding: var(--space-6);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow: hidden;
   background: var(--surface);
   border-left: 1px solid var(--border);
   box-shadow: var(--shadow-drawer);
+  will-change: transform;
+}
+
+/* No overscroll bounce, so the form actions pinned to the bottom never spring away from the edge */
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--drawer-padding);
+  padding-top: var(--drawer-padding-top);
+  overflow-y: auto;
+  overscroll-behavior: none;
 }
 
 .grabber {
   display: none;
 }
 
-/* Bottom sheet */
+/* Bottom sheet: rounded top corners and a grabber that stays at the top while the form scrolls */
 @media (max-width: 576px) {
   .panel {
     --drawer-from-x: 0%;
     --drawer-from-y: 100%;
+    --drawer-padding: var(--space-4);
+    --drawer-padding-top: 0px;
 
     top: auto;
     left: 0;
     max-width: none;
     max-height: var(--size-sheet);
-    padding: var(--space-4);
     border-left: 0;
     border-top: 1px solid var(--border);
-    padding-top: var(--space-2);
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   }
 
+  /* A strip as tall as the bar's padding around the handle, which is easy to grab */
   .grabber {
-    display: block;
+    flex: none;
+    display: flex;
+    justify-content: center;
+    padding: var(--space-3) 0;
+  }
+
+  .grabber::before {
+    content: "";
     width: var(--size-grabber-width);
     height: var(--size-grabber-height);
-    margin: 0 auto var(--space-3);
     background: var(--border-strong);
     border-radius: var(--radius-pill);
   }

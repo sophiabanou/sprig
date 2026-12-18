@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { useOverlayStore } from '../store/useOverlayStore'
 import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 
 const ILLUSTRATION_CENTER = '24 24'
@@ -85,7 +86,8 @@ const MOTION_LOOPS = {
   sparkles twinkle in turn, the shapes of a fill layer pop in one by one then clear, the strokes of a
   draw layer draw in one by one then clear, and shake layers rattle on their base every few seconds
   while ring layers flash beside them.
-  Only loops with matching layers start.
+  Only loops with matching layers start. They pause while a drawer or sheet is open over them, through a direct
+  store subscription, so they stop in the same task that opens it, before the first frame of its entrance.
 */
 export function useIllustrationLoop(name = '') {
   const illustrationRef = useRef(null)
@@ -101,7 +103,17 @@ export function useIllustrationLoop(name = '') {
       })
     }, illustrationRef)
 
-    return () => context.revert()
+    const setPaused = (isPaused) => context.getTweens().forEach((tween) => tween.paused(isPaused))
+    setPaused(useOverlayStore.getState().openCount > 0)
+    const unsubscribe = useOverlayStore.subscribe((state, previous) => {
+      const isCovered = state.openCount > 0
+      if (isCovered !== previous.openCount > 0) setPaused(isCovered)
+    })
+
+    return () => {
+      unsubscribe()
+      context.revert()
+    }
   }, [name, prefersReducedMotion])
 
   return illustrationRef

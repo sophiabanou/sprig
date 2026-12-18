@@ -24,10 +24,11 @@
   min-height: 0;
 }
 
-/* Small screens show the project list or the open project, one at a time */
+/* Small screens show the project list or the open project, one at a time, as tall as its content */
 @media (max-width: 768px) {
   .workspace {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
   }
 
   .workspace[data-view="list"] > :last-child,

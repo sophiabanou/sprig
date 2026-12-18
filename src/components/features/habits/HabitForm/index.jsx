@@ -4,6 +4,8 @@ import { useHabitForm } from '../../../../hooks/useHabitForm'
 import { HABIT_TARGET } from '../../../../utils/validation'
 import Button from '../../../ui/Button'
 import FieldReveal from '../../../ui/FieldReveal'
+import FormFooter from '../../../ui/FormFooter'
+import FormHeader from '../../../ui/FormHeader'
 import Icon from '../../../ui/Icon'
 import IconPicker from '../../../ui/IconPicker'
 import NumberField from '../../../ui/NumberField'
@@ -64,12 +66,7 @@ function HabitForm({ habit = null, initialFrequency = HABIT_FREQUENCY.DAILY, hea
 
   return (
     <form ref={formRef} className={styles.form} aria-labelledby={headingId} onSubmit={handleSubmit} noValidate>
-      <div className={styles.header}>
-        <h2 id={headingId} className={`${styles.title} textHeadingBold`}>
-          {isEditing ? 'Edit habit' : 'New habit'}
-        </h2>
-        {headerAction}
-      </div>
+      <FormHeader id={headingId} title={isEditing ? 'Edit habit' : 'New habit'} action={headerAction} />
       <TextField label="Name" value={name} onChange={handleNameChange} error={errors.name} isRequired isAutoFocused />
       <TextField
         label="Description"
@@ -102,10 +99,12 @@ function HabitForm({ habit = null, initialFrequency = HABIT_FREQUENCY.DAILY, hea
       </FieldReveal>
       <IconPicker icons={HABIT_ICONS} iconTones={HABIT_ICON_COLORS} value={icon} tone={color} onChange={handleIconChange} />
       <ColorPicker value={color} onChange={handleColorChange} />
-      <Button type="submit" size="lg" className={styles.submit}>
-        <Icon name={isEditing ? 'check' : 'plus'} />
-        {isEditing ? 'Save changes' : 'Add habit'}
-      </Button>
+      <FormFooter>
+        <Button type="submit" size="lg">
+          <Icon name={isEditing ? 'check' : 'plus'} />
+          {isEditing ? 'Save changes' : 'Add habit'}
+        </Button>
+      </FormFooter>
     </form>
   )
 }

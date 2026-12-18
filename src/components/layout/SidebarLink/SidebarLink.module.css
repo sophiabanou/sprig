@@ -25,3 +25,43 @@
   outline: none;
   box-shadow: var(--focus-ring);
 }
+
+.tabIcon {
+  display: none;
+}
+
+@media (max-width: 576px) {
+  /* A bottom tab: the icon over the label, centered in an equal share of the bar */
+  .tab {
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-half);
+    height: var(--size-tab);
+    min-height: 0;
+    padding: 0 var(--space-2);
+  }
+
+  .tabIcon {
+    display: block;
+  }
+
+  /* The settings link shrinks to a round icon button. The label stays as hidden text, so it still names the link */
+  .iconLink {
+    box-sizing: border-box;
+    justify-content: center;
+    width: var(--size-control);
+    height: var(--size-control);
+    min-height: 0;
+    padding: 0;
+  }
+
+  .iconLink .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

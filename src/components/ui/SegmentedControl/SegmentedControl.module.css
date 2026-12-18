@@ -11,7 +11,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--size-control-inner);
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
   color: var(--fg-muted);
   cursor: pointer;
@@ -36,4 +36,39 @@
   margin: 0;
   opacity: 0;
   cursor: pointer;
+}
+
+/*
+  Below 576 the track spans the full width and the options share the extra room, so short toggles get wide options.
+  The options start from less padding there, so a track of four still fits on one row.
+*/
+@media (max-width: 576px) {
+  .fieldset {
+    flex-basis: 100%;
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .track {
+    display: flex;
+    flex-wrap: nowrap;
+    align-self: stretch;
+  }
+
+  .option {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 var(--space-2);
+  }
+}
+
+/* The options touch below 400, so a track of four still fits the narrowest phones */
+@media (max-width: 400px) {
+  .track {
+    gap: 0;
+  }
+
+  .option {
+    padding: 0 calc(var(--space-1) + var(--space-half));
+  }
 }

@@ -30,6 +30,8 @@ function WorkPanel() {
     useProjectSelection(allProjects)
   const { elementRef: detailRef, shownKey: shownProjectId } = useViewSwap(currentId, { isEnabled: !isCompact })
   const shownProject = allProjects.find((project) => project.id === shownProjectId) ?? selectedProject
+  /* When the list and the project take turns, no project is open while the list shows, so none is marked */
+  const listSelectedId = isCompact ? null : currentId
 
   /* A new project opens right away, so the search is cleared to keep it in the list */
   const handleAdded = useCallback(
@@ -105,7 +107,7 @@ function WorkPanel() {
               <ProjectSidebar
                 projects={activeProjects}
                 archivedProjects={archivedProjects}
-                selectedId={currentId}
+                selectedId={listSelectedId}
                 query={query}
                 listLabel="Projects"
                 onQueryChange={setQuery}

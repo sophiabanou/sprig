@@ -7,10 +7,11 @@ import Brand from '../Brand'
 import SidebarLink from '../SidebarLink'
 import styles from './Sidebar.module.css'
 
+/* The pages turn into bottom tabs on phones, where their icons show */
 const NAV_ITEMS = [
-  { route: ROUTES.HABITS, label: 'Habits', tone: 'peach' },
-  { route: ROUTES.TASKS, label: 'Tasks', tone: 'sky' },
-  { route: ROUTES.WORK, label: 'Work', tone: 'mint' },
+  { route: ROUTES.HABITS, label: 'Habits', tone: 'peach', icon: 'sprout', isTab: true },
+  { route: ROUTES.TASKS, label: 'Tasks', tone: 'sky', icon: 'list', isTab: true },
+  { route: ROUTES.WORK, label: 'Work', tone: 'mint', icon: 'laptop', isTab: true },
 ]
 
 const SECONDARY_ITEMS = [{ route: ROUTES.SETTINGS, label: 'Settings', tone: 'neutral', icon: 'sliders' }]
@@ -28,15 +29,10 @@ function Sidebar({ route = ROUTES.HOME } = {}) {
 
   return (
     <aside className={styles.sidebar}>
-      <Brand isActive={route === ROUTES.HOME} />
+      <Brand isActive={route === ROUTES.HOME} className={styles.brand} />
       <nav ref={listRef} aria-label="Main" className={styles.nav}>
         <ul className={styles.list} data-indicator-list>
           {NAV_ITEMS.map((item) => (
-            <SidebarLink key={item.route} {...item} isActive={item.route === route} />
-          ))}
-        </ul>
-        <ul className={`${styles.list} ${styles.secondary}`}>
-          {SECONDARY_ITEMS.map((item) => (
             <SidebarLink key={item.route} {...item} isActive={item.route === route} />
           ))}
         </ul>
@@ -44,6 +40,11 @@ function Sidebar({ route = ROUTES.HOME } = {}) {
           <span className={`${styles.indicatorFade} ${getToneClass(previousTone)}`} data-indicator-fade />
         </span>
       </nav>
+      <ul className={`${styles.list} ${styles.secondary}`}>
+        {SECONDARY_ITEMS.map((item) => (
+          <SidebarLink key={item.route} {...item} isActive={item.route === route} />
+        ))}
+      </ul>
     </aside>
   )
 }
