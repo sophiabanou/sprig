@@ -1,7 +1,9 @@
+/* When the name would get too narrow, the actions wrap onto a row below it */
 .header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-2) var(--space-4);
 }
 
 .back {
@@ -9,7 +11,7 @@
 }
 
 .name {
-  flex: 1;
+  flex: 1 1 var(--size-project-name);
   min-width: 0;
   margin: 0;
   overflow-wrap: anywhere;
@@ -38,14 +40,24 @@
   color: var(--fg-muted);
 }
 
+/* Beside the project list on tablets, the name gets its own row and the actions line up under it */
+@media (max-width: 1200px) {
+  .header {
+    gap: var(--space-3) var(--space-4);
+  }
+
+  .name {
+    flex-basis: 100%;
+  }
+}
+
+/* The list and the project take turns below 768, so the back button sits beside the name again */
 @media (max-width: 768px) {
   .back {
     display: inline-flex;
   }
-}
 
-@media (max-width: 576px) {
-  .header {
-    flex-wrap: wrap;
+  .name {
+    flex-basis: var(--size-project-name);
   }
 }

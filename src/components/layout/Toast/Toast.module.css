@@ -42,16 +42,24 @@
   box-shadow: var(--focus-ring-inverse);
 }
 
-/* The sidebar moves to the top below 768, so the toast centers on the screen */
-@media (max-width: 768px) {
+/* The sidebar moves to the top below 992, so the toast centers on the screen */
+@media (max-width: 992px) {
   .toast {
     left: 50%;
   }
 }
 
+/* Below 576 the toast is placed between both edges instead of from the middle, so it can use the full width, and sits above the bottom tabs. A long message wraps, so the corners round less than a pill */
 @media (max-width: 576px) {
   .toast {
-    bottom: var(--space-4);
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: calc(var(--size-tab-bar) + var(--space-3));
+    translate: none;
+    width: fit-content;
+    max-width: none;
+    margin-inline: auto;
     padding-left: var(--space-4);
+    border-radius: var(--radius-md);
   }
 }

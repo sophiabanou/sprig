@@ -6,6 +6,8 @@ import { HOURS } from '../../../../utils/tasks'
 import Button from '../../../ui/Button'
 import DateField from '../../../ui/DateField'
 import FieldReveal from '../../../ui/FieldReveal'
+import FormFooter from '../../../ui/FormFooter'
+import FormHeader from '../../../ui/FormHeader'
 import Icon from '../../../ui/Icon'
 import NumberField from '../../../ui/NumberField'
 import SegmentedControl from '../../../ui/SegmentedControl'
@@ -64,12 +66,7 @@ function TaskForm({ task = null, projectId = null, initialDueChoice = DUE_CHOICE
 
   return (
     <form ref={formRef} className={styles.form} aria-labelledby={headingId} onSubmit={handleSubmit} noValidate>
-      <div className={styles.header}>
-        <h2 id={headingId} className={`${styles.title} textHeadingBold`}>
-          {isEditing ? 'Edit task' : 'New task'}
-        </h2>
-        {headerAction}
-      </div>
+      <FormHeader id={headingId} title={isEditing ? 'Edit task' : 'New task'} action={headerAction} />
       <TextField label="Task" value={title} onChange={handleTitleChange} error={errors.title} isRequired isAutoFocused />
       <TextField
         label="Description"
@@ -101,10 +98,12 @@ function TaskForm({ task = null, projectId = null, initialDueChoice = DUE_CHOICE
           isOptional
         />
       )}
-      <Button type="submit" size="lg" className={styles.submit}>
-        <Icon name={isEditing ? 'check' : 'plus'} />
-        {isEditing ? 'Save changes' : 'Add task'}
-      </Button>
+      <FormFooter>
+        <Button type="submit" size="lg">
+          <Icon name={isEditing ? 'check' : 'plus'} />
+          {isEditing ? 'Save changes' : 'Add task'}
+        </Button>
+      </FormFooter>
     </form>
   )
 }

@@ -4,26 +4,3 @@
   flex-direction: column;
   gap: var(--space-4);
 }
-
-.header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.title {
-  flex: 1;
-}
-
-/* Pinned to the bottom of the drawer, sharing the row and wrapping when it runs out of room */
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: auto;
-}
-
-.action {
-  flex: 1 1 auto;
-}
-

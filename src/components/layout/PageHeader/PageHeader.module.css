@@ -36,3 +36,14 @@
 .description {
   color: var(--fg-secondary);
 }
+
+/* Below 400 the action no longer fits beside the title, so it moves under the description instead of between them */
+@media (max-width: 400px) {
+  .top {
+    display: contents;
+  }
+
+  .action {
+    order: 1;
+  }
+}

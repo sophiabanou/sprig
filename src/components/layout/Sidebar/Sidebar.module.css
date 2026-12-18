@@ -61,37 +61,74 @@
   opacity: 0;
 }
 
-@media (max-width: 768px) {
+/* One bar across the top below 992: the brand, the pages, then settings at the far end */
+@media (max-width: 992px) {
   .sidebar {
     position: static;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-3) var(--space-6);
     height: auto;
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-3) var(--space-6);
+    padding-top: calc(var(--space-3) + var(--offset-wordmark));
     border-right: 0;
     border-bottom: 1px solid var(--border);
   }
 
+  /* The wordmark sits low to center on the logo's checkbox, so the brand moves up by the same amount to line the wordmark up with the links. The bar adds that amount on top to keep the logo clear of the edge */
+  .brand {
+    translate: 0 calc(var(--offset-wordmark) * -1);
+  }
+
   .nav {
-    order: 3;
+    flex: 1;
     margin-top: 0;
-    flex-basis: 100%;
     flex-direction: row;
+    align-items: center;
   }
 
   .secondary {
     margin-top: 0;
     margin-left: auto;
     padding-top: 0;
-    padding-left: var(--space-2);
     border-top: 0;
-    border-left: 1px solid var(--border);
   }
 
   .list {
     flex-direction: row;
     gap: var(--space-2);
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+}
+
+/*
+  Below 576 the bar holds only the brand and the settings button, and the pages become tabs fixed to the
+  bottom of the screen. The nav stays positioned, so the tabs and the sliding pill still measure from it.
+*/
+@media (max-width: 576px) {
+  .nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 5;
+    padding: var(--space-2) var(--space-4);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .nav > .list {
+    flex: 1;
+  }
+
+  .nav li {
+    flex: 1;
   }
 }

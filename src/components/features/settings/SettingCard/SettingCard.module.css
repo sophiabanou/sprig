@@ -29,9 +29,14 @@
   color: var(--fg-muted);
 }
 
+/* The control moves under the text below 576, so the description keeps the full width */
 @media (max-width: 576px) {
   .card {
     flex-wrap: wrap;
     padding: var(--space-4);
+  }
+
+  .text {
+    flex-basis: 100%;
   }
 }

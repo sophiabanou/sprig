@@ -9,10 +9,10 @@ const DISMISS_VELOCITY = 0.5
 
 /*
   Swipe down to dismiss the bottom sheet. Only runs when the panel slides in from below,
-  and only takes over when the content is scrolled to the top, so scrolling the form still works.
+  and only takes over when the scrolling body is at its top, so scrolling the form still works.
   A long drag or a quick flick dismisses; anything else springs back.
 */
-export function useSheetSwipe({ panelRef, scrimRef, onDismiss } = {}) {
+export function useSheetSwipe({ panelRef, bodyRef, scrimRef, onDismiss } = {}) {
   const onDismissRef = useRef(onDismiss)
   const prefersReducedMotion = usePrefersReducedMotion({ isInteraction: true })
 
@@ -29,7 +29,8 @@ export function useSheetSwipe({ panelRef, scrimRef, onDismiss } = {}) {
 
     function handleTouchStart(event) {
       const isSheet = getDrawerOffscreen(panel).yPercent > 0
-      gesture.isTracking = isSheet && event.touches.length === 1 && panel.scrollTop <= 0
+      const scrollTop = bodyRef?.current?.scrollTop ?? 0
+      gesture.isTracking = isSheet && event.touches.length === 1 && scrollTop <= 0
       gesture.isDragging = false
       gesture.distance = 0
       gesture.startY = event.touches[0].clientY
@@ -80,5 +81,5 @@ export function useSheetSwipe({ panelRef, scrimRef, onDismiss } = {}) {
       panel.removeEventListener('touchend', handleTouchEnd)
       panel.removeEventListener('touchcancel', handleTouchEnd)
     }
-  }, [panelRef, scrimRef, prefersReducedMotion])
+  }, [panelRef, bodyRef, scrimRef, prefersReducedMotion])
 }

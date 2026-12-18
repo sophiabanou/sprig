@@ -6,9 +6,9 @@ import Wordmark from '../../ui/Wordmark'
 import styles from './Brand.module.css'
 
 /* The logo doubles as the link to the home page */
-function Brand({ name = 'Sprig', isActive = false } = {}) {
+function Brand({ name = 'Sprig', isActive = false, className = '' } = {}) {
   return (
-    <a href={`#/${ROUTES.HOME}`} className={styles.brand} aria-current={isActive ? 'page' : undefined}>
+    <a href={`#/${ROUTES.HOME}`} className={`${styles.brand} ${className}`} aria-current={isActive ? 'page' : undefined}>
       <Illustration name="logo" className={styles.logo} />
       <Wordmark className={styles.wordmark} />
       <VisuallyHidden>{name}</VisuallyHidden>

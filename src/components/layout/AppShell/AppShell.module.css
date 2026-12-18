@@ -35,7 +35,8 @@
   min-height: 0;
 }
 
-@media (max-width: 768px) {
+/* The sidebar becomes a bar across the top below 992 */
+@media (max-width: 992px) {
   .shell {
     display: block;
   }
@@ -48,8 +49,28 @@
   .fullHeight .main {
     flex: 1;
   }
+}
 
+/* Below 768 a full height page shows one pane at a time, so it scrolls with the window like any other page */
+@media (max-width: 768px) {
   .main {
     padding: var(--space-6) var(--space-4);
+  }
+
+  .fullHeight {
+    display: block;
+    height: auto;
+  }
+
+  .fullHeight .main,
+  .fullHeight .content {
+    min-height: auto;
+  }
+}
+
+/* Room under the content for the bottom tabs on phones */
+@media (max-width: 576px) {
+  .main {
+    padding-bottom: calc(var(--size-tab-bar) + var(--space-6));
   }
 }

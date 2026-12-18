@@ -57,3 +57,16 @@
 .item[aria-current="true"] .count {
   color: var(--tone-fg);
 }
+
+/* Shown when the list and the project take turns, so each row reads as a way into its project */
+.chevron {
+  display: none;
+  flex: none;
+  color: var(--fg-muted);
+}
+
+@media (max-width: 768px) {
+  .chevron {
+    display: block;
+  }
+}
